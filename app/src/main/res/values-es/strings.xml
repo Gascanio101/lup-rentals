@@ -2,7 +2,7 @@
     <string name="app_name">Lup Rentals</string>
     <string name="app_tagline">Scooters, bicis, coches y barcas en Formentera</string>
 
-    <string name="nav_fleet">Flota</string>
+    <string name="nav_fleet">Reservar</string>
     <string name="nav_bookings">Reservas</string>
     <string name="nav_staff">Personal</string>
     <string name="nav_settings">Ajustes</string>
@@ -16,15 +16,18 @@
 
     <string name="filter_all">Todos</string>
     <string name="category_scooter">Scooters</string>
-    <string name="category_ebike">Bicis eléctricas</string>
+    <string name="category_ebike">Bicis eléctricas y bicis</string>
     <string name="category_car">Coches</string>
     <string name="category_boat">Barcas</string>
 
-    <string name="pickup_la_savina">La Savina</string>
+    <string name="pickup_la_savina">Puerto de La Savina</string>
     <string name="pickup_es_pujols">Es Pujols</string>
-    <string name="pickup_sant_francesc">Sant Francesc</string>
+    <string name="pickup_migjorn">Migjorn</string>
+    <string name="pickup_es_calo">Es Caló</string>
+    <string name="pickup_hotel_delivery">Entrega en el hotel</string>
 
     <string name="availability_available">Disponible</string>
+    <string name="availability_available_here">Disponible en este punto</string>
     <string name="availability_limited">Pocas unidades</string>
     <string name="availability_unavailable">No disponible</string>
 
@@ -32,46 +35,103 @@
     <string name="price_euros">%1$s €</string>
     <string name="pickup_label">Recogida: %1$s</string>
 
-    <string name="detail_specs">Ficha</string>
+    <string name="booking_step_of">Paso %1$d de %2$d</string>
+    <string name="booking_dates_prompt">¿Dónde y cuándo recogerás?</string>
+    <string name="booking_dates_clue">Elige las fechas y un punto de recogida en Formentera. La temporada alta es del 1 de julio al 31 de agosto.</string>
+    <string name="booking_dates_label">Fechas de alquiler</string>
+    <string name="booking_pickup_label">Punto de recogida</string>
+    <string name="booking_pickup_selected">Seleccionado</string>
+    <string name="booking_choose_vehicle">Elegir un vehículo</string>
+    <string name="booking_vehicle_prompt">Elige el vehículo para este viaje</string>
+    <string name="booking_vehicle_clue">Tarifas para el %1$s en %2$s · %3$s</string>
+    <string name="booking_select">Seleccionar</string>
+    <string name="booking_extras_prompt">Añade solo lo que necesitas</string>
+    <string name="booking_extras_clue">Estos extras corresponden a %1$s. Lo incluido ya está en el precio.</string>
+    <string name="booking_included_free">Incluido gratis</string>
+    <string name="booking_review_rules">Revisar y normas</string>
+    <string name="booking_review_prompt">Lee las normas del alquiler y confirma</string>
+    <string name="booking_review_clue">Revisa licencia, fianza, combustible y normas de la isla antes de reservar.</string>
+
+    <string name="season_low">Temporada baja</string>
+    <string name="season_high">Temporada alta</string>
+    <string name="season_mixed">Temporada mixta</string>
+
     <string name="detail_dates">Fechas de alquiler</string>
-    <string name="detail_start">Inicio</string>
-    <string name="detail_duration">Duración</string>
-    <string name="detail_end">Devolución</string>
     <plurals name="detail_days">
         <item quantity="one">1 día</item>
+        <item quantity="many">%1$d días</item>
         <item quantity="other">%1$d días</item>
     </plurals>
-    <string name="detail_extras">Extras opcionales</string>
     <string name="detail_breakdown">Desglose del precio</string>
-    <plurals name="detail_rental_line">
-        <item quantity="one">%1$s × 1 día</item>
-        <item quantity="other">%1$s × %2$d días</item>
-    </plurals>
     <string name="detail_total">Total</string>
     <string name="detail_confirm">Confirmar reserva</string>
-    <string name="detail_unavailable">Este vehículo no está disponible ahora</string>
-    <string name="detail_decrease_days">Menos días</string>
-    <string name="detail_increase_days">Más días</string>
 
     <plurals name="spec_seats">
         <item quantity="one">1 plaza</item>
+        <item quantity="many">%1$d plazas</item>
         <item quantity="other">%1$d plazas</item>
     </plurals>
     <string name="spec_engine">%1$d cc</string>
     <string name="spec_power">%1$d CV</string>
     <string name="spec_range">%1$d km de autonomía</string>
-    <string name="spec_length">%1$s m</string>
-    <string name="spec_license_required">Se necesita licencia</string>
-    <string name="spec_license_free">Sin licencia náutica</string>
+    <string name="spec_battery">%1$d Wh</string>
+    <string name="spec_motor">%1$d W</string>
+    <string name="spec_electric">Eléctrico</string>
+    <string name="spec_boat_hours">10:00–19:00</string>
     <string name="spec_automatic">Automático</string>
     <string name="spec_manual">Manual</string>
 
-    <string name="extra_helmet">Casco extra</string>
-    <string name="extra_insurance">Seguro a todo riesgo</string>
-    <string name="extra_child_seat">Silla infantil</string>
-    <string name="extra_snorkel">Pack de snorkel</string>
-    <string name="extra_skipper">Patrón</string>
-    <string name="extra_price">+%1$s / día</string>
+    <string name="licence_none">No se necesita licencia</string>
+    <string name="licence_am_or_b">Licencia AM o B, 18+</string>
+    <string name="licence_a1_or_b">A1, o B con 3+ años</string>
+    <string name="licence_car_b">Permiso de conducir B</string>
+    <string name="licence_titulin">Titulín o patrón</string>
+    <string name="licence_navigation">Licencia de navegación o patrón</string>
+    <string name="licence_skipper_included">Patrón incluido</string>
+
+    <string name="extra_scooter_waiver">Franquicia</string>
+    <string name="extra_out_of_hours">Recogida fuera de horario</string>
+    <string name="extra_child_seat">Silla / alzador infantil</string>
+    <string name="extra_hotel_delivery">Entrega en el hotel</string>
+    <string name="extra_car_waiver">Franquicia a todo riesgo</string>
+    <string name="extra_additional_driver">Conductor adicional</string>
+    <string name="extra_young_driver">Conductor joven 21–24</string>
+    <string name="extra_skipper">Patrón profesional</string>
+    <string name="extra_flat_fuel">Paquete de combustible</string>
+    <string name="extra_snorkel">Kit de snorkel y nevera</string>
+    <string name="extra_price_day">+%1$s / día</string>
+    <string name="extra_price_flat">+%1$s</string>
+
+    <string name="included_scooter_helmets">2 cascos</string>
+    <string name="included_scooter_gloves">Guantes obligatorios</string>
+    <string name="included_scooter_lock">Candado</string>
+    <string name="included_basic_insurance">Seguro básico</string>
+    <string name="included_unlimited_km">Kilómetros ilimitados</string>
+    <string name="included_bike_helmet">Casco</string>
+    <string name="included_bike_lock">Candado resistente</string>
+    <string name="included_car_cdw">Seguro CDW básico</string>
+    <string name="included_ev_illetes">Acceso gratuito a Ses Illetes</string>
+    <string name="included_ev_parking">Aparcamiento regulado gratuito</string>
+    <string name="included_boat_bimini">Toldo bimini</string>
+    <string name="included_boat_safety">Equipo de seguridad</string>
+    <string name="included_boat_briefing">Briefing de 10 min en el puerto</string>
+
+    <string name="rule_licence_title">Licencia y edad necesarias</string>
+    <string name="rule_min_age">Edad mínima %1$d.</string>
+    <string name="rule_boat_decree">Desde el 1 oct 2026, el Real Decreto 1188/2025 exige al menos el titulín o un patrón para cualquier embarcación a motor, también las de 15 CV.</string>
+    <string name="rule_deposit_title">Fianza y franquicia</string>
+    <string name="rule_deposit_standard">Se retiene una fianza de %1$s en tu tarjeta. No se seleccionó la franquicia.</string>
+    <string name="rule_deposit_waiver">Franquicia seleccionada. La fianza baja a %1$s.</string>
+    <string name="rule_fuel_title">Combustible / carga</string>
+    <string name="rule_fuel_scooter">Devuelve el scooter con el mismo nivel de combustible. La tasa por falta de combustible es 8 €.</string>
+    <string name="rule_fuel_ev_scooter">Devuelve el scooter eléctrico cargado. El acceso a Ses Illetes es gratuito.</string>
+    <string name="rule_fuel_bike">Devuelve la bici con la batería cargada si es eléctrica.</string>
+    <string name="rule_fuel_car">Devuelve el coche con el mismo nivel de combustible. La tasa por falta de combustible es 20 €.</string>
+    <string name="rule_fuel_ev_car">Devuelve el eléctrico cargado. El acceso a Ses Illetes y el aparcamiento regulado son gratuitos.</string>
+    <string name="rule_fuel_boat_flat">Paquete de combustible seleccionado: 35 € cubren el combustible de esta barca de 15 CV.</string>
+    <string name="rule_fuel_boat_metered">El combustible de la barca se mide salvo que elijas el paquete plano. Devuélvela con el mismo nivel o paga lo usado.</string>
+    <string name="rule_pickup_title">Recogida y normas de la isla</string>
+    <string name="rule_pickup_body">Trae el permiso original, DNI o pasaporte y una tarjeta de pago. Los vehículos no pueden salir de Formentera. Cancelación gratuita hasta 24 h antes de la recogida.</string>
 
     <string name="bookings_active">Activas</string>
     <string name="bookings_completed">Completadas</string>

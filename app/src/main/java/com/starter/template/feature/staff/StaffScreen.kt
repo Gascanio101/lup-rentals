@@ -53,7 +53,7 @@ fun StaffContent(
                                 Text(
                                     stringResource(R.string.staff_pickups),
                                     style = AppTheme.typography.label,
-                                    color = AppTheme.color.primary,
+                                    color = AppTheme.color.onSurfaceVariant,
                                 )
                             }
                             items(uiState.pickups, key = { it.id }) { booking ->
@@ -65,7 +65,7 @@ fun StaffContent(
                                 Text(
                                     stringResource(R.string.staff_returns),
                                     style = AppTheme.typography.label,
-                                    color = AppTheme.color.primary,
+                                    color = AppTheme.color.onSurfaceVariant,
                                 )
                             }
                             items(uiState.returns, key = { "return-${it.id}" }) { booking ->

@@ -2,7 +2,18 @@ package com.starter.template.domain.model
 
 import java.time.LocalDate
 
-enum class RentalExtra { EXTRA_HELMET, FULL_INSURANCE, CHILD_SEAT, SNORKEL_PACK, SKIPPER }
+enum class RentalExtra {
+    SCOOTER_EXCESS_WAIVER,
+    OUT_OF_HOURS,
+    CHILD_SEAT,
+    HOTEL_DELIVERY,
+    CAR_EXCESS_WAIVER,
+    ADDITIONAL_DRIVER,
+    YOUNG_DRIVER,
+    SKIPPER,
+    FLAT_FUEL,
+    SNORKEL_COOLER,
+}
 
 enum class BookingStatus { CONFIRMED, PICKED_UP, RETURNED }
 
@@ -19,6 +30,8 @@ data class PriceBreakdown(
     val extras: List<ExtraCharge>,
     val extrasCents: Int,
     val totalCents: Int,
+    val season: Season,
+    val depositCents: Int,
 )
 
 data class ExtraCharge(

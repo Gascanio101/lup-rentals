@@ -3,39 +3,39 @@ package com.starter.template.styles.tokens
 import androidx.compose.ui.graphics.Color
 
 /**
- * Raw brand colors. Screens never use these directly: they read semantic roles from
- * `AppTheme.color` (or `MaterialTheme.colorScheme`), which map onto these per light/dark theme.
- *
- * To rebrand an app, change the values here (the generator script can set [Brand.primary]).
+ * Swiss Minimal palette. Screens never use these directly: they read semantic roles from
+ * `AppTheme.color` (or `MaterialTheme.colorScheme`).
  */
 object Brand {
-    // Formentera sea: turquoise water, warm sand, late-afternoon coral.
-    val primary = Color(0xFF1A8A8C)
-    val primaryLight = Color(0xFF8ED4D2)
-    val primaryDark = Color(0xFF0C5558)
-
-    val secondary = Color(0xFFC4A574)
-    val secondaryLight = Color(0xFFE8D3B0)
-
-    val emphasis = Color(0xFFE07A5F)
-    val emphasisLight = Color(0xFFFFB4A2)
+    val cobalt = Color(0xFF1D4ED8)
+    val cobaltSoft = Color(0xFFEFF6FF)
+    val cobaltDark = Color(0xFF60A5FA)
+    val cobaltSoftDark = Color(0xFF172554)
+    val onCobaltDark = Color(0xFF081226)
 }
 
 object Neutral {
+    val canvas = Color(0xFFFFFFFF)
+    val subtle = Color(0xFFF5F5F7)
+    val card = Color(0xFFFFFFFF)
+    val ink = Color(0xFF111111)
+    val inkSecondary = Color(0xFF6E6E73)
+    val hairline = Color(0xFFE5E5EA)
+
+    val canvasDark = Color(0xFF0A0A0C)
+    val subtleDark = Color(0xFF1C1C21)
+    val cardDark = Color(0xFF121215)
+    val inkDark = Color(0xFFF5F5F7)
+    val inkSecondaryDark = Color(0xFF8E8E93)
+    val hairlineDark = Color(0xFF26262C)
+
     val white = Color(0xFFFFFFFF)
-    val gray50 = Color(0xFFF7F1E8)
-    val gray100 = Color(0xFFEDE4D6)
-    val gray300 = Color(0xFFC9BBA8)
-    val gray500 = Color(0xFF7A6F62)
-    val gray700 = Color(0xFF4A433A)
-    val gray800 = Color(0xFF2A2622)
-    val gray900 = Color(0xFF1A1714)
     val black = Color(0xFF000000)
 }
 
 object Status {
-    val danger = Color(0xFFCA2727)
-    val dangerLight = Color(0xFFFFB4AB)
-    val success = Color(0xFF2E7D32)
-    val successLight = Color(0xFF8FD694)
+    val danger = Color(0xFFDC2626)
+    val dangerLight = Color(0xFFFCA5A5)
+    val success = Color(0xFF16A34A)
+    val successLight = Color(0xFF4ADE80)
 }

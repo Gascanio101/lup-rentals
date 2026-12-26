@@ -10,8 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +26,7 @@ import com.starter.template.domain.model.ThemeMode
 import com.starter.template.feature.update.UpdateStatus
 import com.starter.template.feature.update.UpdateUiState
 import com.starter.template.styles.components.AppScaffold
+import com.starter.template.styles.components.HairlineCard
 import com.starter.template.styles.previews.ScreenPreview
 import com.starter.template.styles.previews.ScreenPreviews
 import com.starter.template.styles.theme.AppTheme
@@ -75,12 +74,9 @@ fun SettingsContent(
             Text(
                 stringResource(R.string.settings_appearance),
                 style = AppTheme.typography.label,
-                color = AppTheme.color.primary,
+                color = AppTheme.color.onSurfaceVariant,
             )
-            Card(
-                shape = AppTheme.shape.card,
-                colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-            ) {
+            HairlineCard {
                 Column(Modifier.selectableGroup()) {
                     ThemeMode.entries.forEach { mode ->
                         OptionRow(
@@ -94,12 +90,9 @@ fun SettingsContent(
             Text(
                 stringResource(R.string.settings_language),
                 style = AppTheme.typography.label,
-                color = AppTheme.color.primary,
+                color = AppTheme.color.onSurfaceVariant,
             )
-            Card(
-                shape = AppTheme.shape.card,
-                colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-            ) {
+            HairlineCard {
                 Column(Modifier.selectableGroup()) {
                     AppLanguage.entries.forEach { option ->
                         OptionRow(
@@ -113,37 +106,26 @@ fun SettingsContent(
             Text(
                 stringResource(R.string.settings_updates),
                 style = AppTheme.typography.label,
-                color = AppTheme.color.primary,
+                color = AppTheme.color.onSurfaceVariant,
             )
-            Card(
-                shape = AppTheme.shape.card,
-                colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onCheckForUpdates),
-            ) {
-                Column(
-                    Modifier.padding(AppTheme.spacing.innerPadding),
-                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
-                ) {
+            HairlineCard(onClick = onCheckForUpdates) {
+                Text(
+                    stringResource(R.string.settings_check_updates),
+                    style = AppTheme.typography.body,
+                    color = AppTheme.color.onSurface,
+                )
+                Text(
+                    updateStatusText(updateState),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.color.onSurfaceVariant,
+                )
+                if (updateState.availableUpdate != null) {
                     Text(
-                        stringResource(R.string.settings_check_updates),
-                        style = AppTheme.typography.body,
-                        color = AppTheme.color.onSurface,
+                        stringResource(R.string.update_action),
+                        style = AppTheme.typography.label,
+                        color = AppTheme.color.primary,
+                        modifier = Modifier.clickable(onClick = onInstallUpdate),
                     )
-                    Text(
-                        updateStatusText(updateState),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.color.onSurfaceVariant,
-                    )
-                    if (updateState.availableUpdate != null) {
-                        Text(
-                            stringResource(R.string.update_action),
-                            style = AppTheme.typography.label,
-                            color = AppTheme.color.primary,
-                            modifier = Modifier.clickable(onClick = onInstallUpdate),
-                        )
-                    }
                 }
             }
             Text(

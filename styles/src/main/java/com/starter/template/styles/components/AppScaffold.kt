@@ -53,6 +53,7 @@ fun AppScaffold(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = AppTheme.color.background,
                     titleContentColor = AppTheme.color.onBackground,
+                    scrolledContainerColor = AppTheme.color.background,
                 ),
             )
         },

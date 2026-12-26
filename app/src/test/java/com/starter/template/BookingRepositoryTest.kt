@@ -29,13 +29,14 @@ class BookingRepositoryTest {
             vehicleId = "vespa-primavera-125",
             startDate = today,
             endDate = today.plusDays(2),
-            extras = setOf(RentalExtra.EXTRA_HELMET),
+            extras = setOf(RentalExtra.SCOOTER_EXCESS_WAIVER),
+            pickupPoint = com.starter.template.domain.model.PickupPoint.LA_SAVINA,
         ).getOrThrow()
 
         assertTrue(booking.code.startsWith("LUP-"))
         assertEquals(BookingStatus.CONFIRMED, booking.status)
         assertEquals(2, booking.price.days)
-        assertEquals(4_500 * 2 + 500 * 2, booking.price.totalCents)
+        assertEquals(5_100 * 2 + 520 * 2, booking.price.totalCents)
         assertTrue(repository.bookings.first().any { it.id == booking.id })
     }
 
@@ -47,6 +48,7 @@ class BookingRepositoryTest {
             startDate = today,
             endDate = today.plusDays(1),
             extras = emptySet(),
+            pickupPoint = com.starter.template.domain.model.PickupPoint.LA_SAVINA,
         ).getOrThrow()
 
         val blocked = repository.markPickedUp(created.id)

@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,13 +19,10 @@ import com.starter.template.R
 import com.starter.template.domain.model.Booking
 import com.starter.template.domain.model.BookingStatus
 import com.starter.template.domain.model.PickupPoint
-import com.starter.template.domain.model.VehicleCategory
 import com.starter.template.domain.pricing.RentalPricing
-import com.starter.template.domain.model.Vehicle
-import com.starter.template.domain.model.VehicleSpecs
-import com.starter.template.domain.model.Availability
 import com.starter.template.styles.components.AppScaffold
 import com.starter.template.styles.components.EmptyView
+import com.starter.template.styles.components.HairlineCard
 import com.starter.template.styles.components.LoadingView
 import com.starter.template.styles.components.StatusBadge
 import com.starter.template.styles.previews.ScreenPreview
@@ -36,6 +31,7 @@ import com.starter.template.styles.theme.AppTheme
 import com.starter.template.ui.formatDate
 import com.starter.template.ui.formatMoney
 import com.starter.template.ui.labelRes
+import com.starter.template.ui.previewVehicle
 import com.starter.template.ui.tone
 import org.koin.compose.viewmodel.koinViewModel
 import java.time.LocalDate
@@ -96,52 +92,34 @@ private fun BookingList(
 
 @Composable
 private fun SectionLabel(text: String) {
-    Text(text, style = AppTheme.typography.label, color = AppTheme.color.primary)
+    Text(text, style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
 }
 
 @Composable
 fun BookingCard(booking: Booking, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        shape = AppTheme.shape.card,
-        colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(
-            modifier = Modifier.padding(AppTheme.spacing.innerPadding),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
+    HairlineCard(onClick = onClick) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(booking.vehicleName, style = AppTheme.typography.title, color = AppTheme.color.onSurface)
-                StatusBadge(stringResource(booking.status.labelRes()), booking.status.tone())
-            }
-            Text(booking.code, style = AppTheme.typography.label, color = AppTheme.color.primary)
-            Text(
-                stringResource(R.string.pass_dates, formatDate(booking.startDate), formatDate(booking.endDate)),
-                style = AppTheme.typography.body,
-                color = AppTheme.color.onSurface,
-            )
-            Text(formatMoney(booking.price.totalCents), style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
+            Text(booking.vehicleName, style = AppTheme.typography.title, color = AppTheme.color.onSurface)
+            StatusBadge(stringResource(booking.status.labelRes()), booking.status.tone())
         }
+        Text(booking.code, style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
+        Text(
+            stringResource(R.string.pass_dates, formatDate(booking.startDate), formatDate(booking.endDate)),
+            style = AppTheme.typography.body,
+            color = AppTheme.color.onSurface,
+        )
+        Text(formatMoney(booking.price.totalCents), style = AppTheme.typography.priceSmall, color = AppTheme.color.onSurface)
     }
 }
 
 @ScreenPreviews
 @Composable
 private fun BookingsContentPreview() = ScreenPreview {
-    val vehicle = Vehicle(
-        id = "1",
-        name = "Vespa Primavera 125",
-        category = VehicleCategory.SCOOTER,
-        dailyRateCents = 4_500,
-        pickupPoint = PickupPoint.LA_SAVINA,
-        availability = Availability.AVAILABLE,
-        specs = VehicleSpecs(),
-    )
+    val vehicle = previewVehicle()
     val start = LocalDate.of(2026, 7, 1)
     BookingsContent(
         uiState = BookingsUiState.Success(
@@ -152,7 +130,7 @@ private fun BookingsContentPreview() = ScreenPreview {
                     vehicleId = vehicle.id,
                     vehicleName = vehicle.name,
                     category = vehicle.category,
-                    pickupPoint = vehicle.pickupPoint,
+                    pickupPoint = PickupPoint.LA_SAVINA,
                     startDate = start,
                     endDate = start.plusDays(2),
                     extras = emptyList(),

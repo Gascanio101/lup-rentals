@@ -11,4 +11,6 @@ data class TypographyModel(
     val body: TextStyle,
     val label: TextStyle,
     val caption: TextStyle,
+    val price: TextStyle,
+    val priceSmall: TextStyle,
 )

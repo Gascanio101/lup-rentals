@@ -5,14 +5,13 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.starter.template.feature.booking.BookingFlowScreen
 import com.starter.template.feature.bookings.BookingPassScreen
 import com.starter.template.feature.bookings.BookingsScreen
-import com.starter.template.feature.fleet.FleetScreen
 import com.starter.template.feature.settings.SettingsScreen
 import com.starter.template.feature.staff.StaffCheckInScreen
 import com.starter.template.feature.staff.StaffScreen
 import com.starter.template.feature.update.UpdateUiState
-import com.starter.template.feature.vehicle.VehicleDetailScreen
 
 @Composable
 fun AppNavHost(
@@ -24,11 +23,7 @@ fun AppNavHost(
 ) {
     NavHost(navController = navController, startDestination = FleetRoute, modifier = modifier) {
         composable<FleetRoute> {
-            FleetScreen(onVehicleClick = { id -> navController.navigate(VehicleDetailRoute(id)) })
-        }
-        composable<VehicleDetailRoute> {
-            VehicleDetailScreen(
-                onBack = navController::navigateUp,
+            BookingFlowScreen(
                 onBooked = { bookingId ->
                     navController.navigate(BookingPassRoute(bookingId)) {
                         popUpTo(FleetRoute)

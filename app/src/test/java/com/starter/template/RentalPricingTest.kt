@@ -1,8 +1,11 @@
 package com.starter.template
 
 import com.starter.template.domain.model.Availability
+import com.starter.template.domain.model.CarClass
+import com.starter.template.domain.model.LicenceKind
 import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.RentalExtra
+import com.starter.template.domain.model.Season
 import com.starter.template.domain.model.Vehicle
 import com.starter.template.domain.model.VehicleCategory
 import com.starter.template.domain.model.VehicleSpecs
@@ -19,68 +22,103 @@ class RentalPricingTest {
         id = "vespa",
         name = "Vespa Primavera 125",
         category = VehicleCategory.SCOOTER,
-        dailyRateCents = 4_500,
-        pickupPoint = PickupPoint.LA_SAVINA,
+        lowDailyRateCents = 3_900,
+        highDailyRateCents = 5_100,
+        pickupPoints = setOf(PickupPoint.LA_SAVINA),
         availability = Availability.AVAILABLE,
-        specs = VehicleSpecs(),
+        specs = VehicleSpecs(licence = LicenceKind.A1_OR_B_3_YEARS),
     )
 
     private val boat = vespa.copy(
         id = "rib",
-        name = "RIB",
+        name = "Dipol",
         category = VehicleCategory.BOAT,
-        dailyRateCents = 18_000,
+        lowDailyRateCents = 19_000,
+        highDailyRateCents = 24_000,
+        specs = VehicleSpecs(horsepower = 15, licence = LicenceKind.TITULIN_OR_SKIPPER),
     )
 
-    private val start = LocalDate.of(2026, 7, 10)
+    private val cabrio = vespa.copy(
+        id = "cabrio",
+        name = "Fiat 500 Cabrio",
+        category = VehicleCategory.CAR,
+        lowDailyRateCents = 9_200,
+        highDailyRateCents = 11_800,
+        carClass = CarClass.SUV_OR_CABRIO,
+        specs = VehicleSpecs(licence = LicenceKind.CAR_B),
+    )
+
+    private val highStart = LocalDate.of(2026, 7, 10)
+    private val lowStart = LocalDate.of(2026, 6, 10)
 
     @Test
     fun `same-day range counts as one day`() {
-        assertEquals(1, RentalPricing.daysBetween(start, start))
+        assertEquals(1, RentalPricing.daysBetween(highStart, highStart))
     }
 
     @Test
     fun `overnight stay counts calendar days`() {
-        assertEquals(3, RentalPricing.daysBetween(start, start.plusDays(3)))
+        assertEquals(3, RentalPricing.daysBetween(highStart, highStart.plusDays(3)))
     }
 
     @Test
-    fun `quote multiplies daily rate by days`() {
-        val quote = RentalPricing.quote(vespa, start, start.plusDays(2), emptySet())
+    fun `july and august are high season`() {
+        assertEquals(Season.HIGH, RentalPricing.seasonOn(LocalDate.of(2026, 7, 1)))
+        assertEquals(Season.HIGH, RentalPricing.seasonOn(LocalDate.of(2026, 8, 31)))
+        assertEquals(Season.LOW, RentalPricing.seasonOn(LocalDate.of(2026, 6, 30)))
+        assertEquals(Season.LOW, RentalPricing.seasonOn(LocalDate.of(2026, 9, 1)))
+    }
+
+    @Test
+    fun `quote uses high season daily rate`() {
+        val quote = RentalPricing.quote(vespa, highStart, highStart.plusDays(2), emptySet())
         assertEquals(2, quote.days)
-        assertEquals(9_000, quote.rentalCents)
-        assertEquals(9_000, quote.totalCents)
+        assertEquals(10_200, quote.rentalCents)
+        assertEquals(10_200, quote.totalCents)
+        assertEquals(Season.HIGH, quote.season)
     }
 
     @Test
-    fun `quote adds extras for each day`() {
-        val quote = RentalPricing.quote(
-            vespa,
-            start,
-            start.plusDays(2),
-            setOf(RentalExtra.EXTRA_HELMET, RentalExtra.FULL_INSURANCE),
-        )
-        assertEquals(2, quote.extras.size)
-        assertEquals(1_000 + 2_400, quote.extrasCents)
-        assertEquals(9_000 + 3_400, quote.totalCents)
+    fun `quote uses low season daily rate`() {
+        val quote = RentalPricing.quote(vespa, lowStart, lowStart.plusDays(2), emptySet())
+        assertEquals(7_800, quote.rentalCents)
+        assertEquals(Season.LOW, quote.season)
+    }
+
+    @Test
+    fun `scooter waiver is 15 euro for one day and 5 euro 20 per day after`() {
+        val oneDay = RentalPricing.quote(vespa, highStart, highStart, setOf(RentalExtra.SCOOTER_EXCESS_WAIVER))
+        assertEquals(1_500, oneDay.extrasCents)
+        assertEquals(2_000, oneDay.depositCents)
+        val twoDays = RentalPricing.quote(vespa, highStart, highStart.plusDays(2), setOf(RentalExtra.SCOOTER_EXCESS_WAIVER))
+        assertEquals(1_040, twoDays.extrasCents)
     }
 
     @Test
     fun `scooter extras ignore boat-only add-ons`() {
-        val quote = RentalPricing.quote(vespa, start, start.plusDays(1), setOf(RentalExtra.SKIPPER, RentalExtra.EXTRA_HELMET))
-        assertEquals(listOf(RentalExtra.EXTRA_HELMET), quote.extras.map { it.extra })
+        val quote = RentalPricing.quote(vespa, highStart, highStart.plusDays(1), setOf(RentalExtra.SKIPPER, RentalExtra.OUT_OF_HOURS))
+        assertEquals(listOf(RentalExtra.OUT_OF_HOURS), quote.extras.map { it.extra })
+        assertEquals(5_100 + 3_000, quote.totalCents)
     }
 
     @Test
-    fun `boat extras include skipper`() {
-        assertTrue(RentalExtra.SKIPPER in RentalPricing.extrasFor(VehicleCategory.BOAT))
-        val quote = RentalPricing.quote(boat, start, start.plusDays(1), setOf(RentalExtra.SKIPPER))
-        assertEquals(18_000 + 8_000, quote.totalCents)
+    fun `boat extras include skipper and 15 hp fuel pack`() {
+        assertTrue(RentalExtra.SKIPPER in RentalPricing.extrasFor(boat))
+        assertTrue(RentalExtra.FLAT_FUEL in RentalPricing.extrasFor(boat))
+        val quote = RentalPricing.quote(boat, highStart, highStart.plusDays(1), setOf(RentalExtra.SKIPPER))
+        assertEquals(24_000 + 20_000, quote.totalCents)
+    }
+
+    @Test
+    fun `cabrio waiver uses the suv daily rate`() {
+        val quote = RentalPricing.quote(cabrio, lowStart, lowStart.plusDays(1), setOf(RentalExtra.CAR_EXCESS_WAIVER))
+        assertEquals(1_400, quote.extrasCents)
+        assertEquals(15_000, quote.depositCents)
     }
 
     @Test
     fun `rejects start dates in the past`() {
-        assertFalse(RentalPricing.isValidRange(start.minusDays(1), start, today = start))
-        assertTrue(RentalPricing.isValidRange(start, start.plusDays(1), today = start))
+        assertFalse(RentalPricing.isValidRange(highStart.minusDays(1), highStart, today = highStart))
+        assertTrue(RentalPricing.isValidRange(highStart, highStart.plusDays(1), today = highStart))
     }
 }

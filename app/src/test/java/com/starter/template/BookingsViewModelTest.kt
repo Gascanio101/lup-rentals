@@ -35,14 +35,15 @@ class BookingsViewModelTest {
     fun `a newly confirmed booking appears in the active list`() = runTest {
         val repository = InMemoryBookingRepository(InMemoryFleetRepository(), DateProvider { today })
         val created = repository.createBooking(
-            vehicleId = "mini-cooper",
+            vehicleId = "fiat-500",
             startDate = today.plusDays(1),
             endDate = today.plusDays(3),
             extras = setOf(RentalExtra.CHILD_SEAT),
+            pickupPoint = com.starter.template.domain.model.PickupPoint.LA_SAVINA,
         ).getOrThrow()
         val viewModel = BookingsViewModel(repository)
         val state = viewModel.uiState.first { it is BookingsUiState.Success } as BookingsUiState.Success
         assertEquals(created.id, state.active.first { it.id == created.id }.id)
-        assertEquals(7_500 * 2 + 600 * 2, created.price.totalCents)
+        assertEquals(6_500 * 2 + 400 * 2, created.price.totalCents)
     }
 }

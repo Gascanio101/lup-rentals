@@ -3,10 +3,10 @@ package com.starter.template.data.bookings
 import com.starter.template.data.fleet.FleetRepository
 import com.starter.template.domain.booking.BookingCodes
 import com.starter.template.domain.model.Vehicle
-import com.starter.template.domain.model.Availability
 import com.starter.template.domain.model.Booking
 import com.starter.template.domain.model.BookingStatus
 import com.starter.template.domain.model.CheckInChecklist
+import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.RentalExtra
 import com.starter.template.domain.pricing.RentalPricing
 import com.starter.template.domain.time.DateProvider
@@ -35,11 +35,12 @@ class InMemoryBookingRepository(
         startDate: LocalDate,
         endDate: LocalDate,
         extras: Set<RentalExtra>,
+        pickupPoint: PickupPoint,
     ): Result<Booking> {
         val vehicle = fleet.find(vehicleId)
             ?: return Result.failure(NoSuchElementException("No vehicle with id $vehicleId"))
-        if (vehicle.availability == Availability.UNAVAILABLE) {
-            return Result.failure(IllegalStateException("Vehicle is unavailable"))
+        if (!vehicle.isAvailableAt(pickupPoint)) {
+            return Result.failure(IllegalStateException("Vehicle is unavailable at this pickup point"))
         }
         if (!RentalPricing.isValidRange(startDate, endDate, dates.today())) {
             return Result.failure(IllegalArgumentException("Invalid rental dates"))
@@ -51,7 +52,7 @@ class InMemoryBookingRepository(
             vehicleId = vehicle.id,
             vehicleName = vehicle.name,
             category = vehicle.category,
-            pickupPoint = vehicle.pickupPoint,
+            pickupPoint = pickupPoint,
             startDate = startDate,
             endDate = endDate,
             extras = price.extras.map { it.extra },
@@ -97,7 +98,7 @@ class InMemoryBookingRepository(
     private fun seed(today: LocalDate): List<Booking> {
         val vespa = fleet.find("vespa-primavera-125")!!
         val fiat = fleet.find("fiat-500")!!
-        val trek = fleet.find("trek-allant")!!
+        val bike = fleet.find("peugeot-ec01-500")!!
         return listOf(
             seeded(
                 id = "seed-pickup",
@@ -105,8 +106,9 @@ class InMemoryBookingRepository(
                 vehicle = vespa,
                 start = today,
                 end = today.plusDays(2),
-                extras = setOf(RentalExtra.EXTRA_HELMET),
+                extras = setOf(RentalExtra.SCOOTER_EXCESS_WAIVER),
                 status = BookingStatus.CONFIRMED,
+                pickupPoint = PickupPoint.LA_SAVINA,
             ),
             seeded(
                 id = "seed-return",
@@ -114,18 +116,20 @@ class InMemoryBookingRepository(
                 vehicle = fiat,
                 start = today.minusDays(1),
                 end = today,
-                extras = setOf(RentalExtra.FULL_INSURANCE),
+                extras = setOf(RentalExtra.CAR_EXCESS_WAIVER),
                 status = BookingStatus.PICKED_UP,
+                pickupPoint = PickupPoint.ES_PUJOLS,
                 checklist = CheckInChecklist(idVerified = true, depositConfirmed = true, conditionNotes = "Clean, full tank"),
             ),
             seeded(
                 id = "seed-done",
                 code = "LUP-DEMO03",
-                vehicle = trek,
+                vehicle = bike,
                 start = today.minusDays(5),
                 end = today.minusDays(3),
                 extras = emptySet(),
                 status = BookingStatus.RETURNED,
+                pickupPoint = PickupPoint.LA_SAVINA,
                 checklist = CheckInChecklist(idVerified = true, depositConfirmed = true, conditionNotes = "Returned with charger"),
             ),
         )
@@ -139,6 +143,7 @@ class InMemoryBookingRepository(
         end: LocalDate,
         extras: Set<RentalExtra>,
         status: BookingStatus,
+        pickupPoint: PickupPoint,
         checklist: CheckInChecklist = CheckInChecklist(),
     ) = Booking(
         id = id,
@@ -146,7 +151,7 @@ class InMemoryBookingRepository(
         vehicleId = vehicle.id,
         vehicleName = vehicle.name,
         category = vehicle.category,
-        pickupPoint = vehicle.pickupPoint,
+        pickupPoint = pickupPoint,
         startDate = start,
         endDate = end,
         extras = extras.toList(),

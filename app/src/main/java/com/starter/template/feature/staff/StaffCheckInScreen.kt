@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -27,11 +25,9 @@ import com.starter.template.domain.model.CheckInChecklist
 import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.VehicleCategory
 import com.starter.template.domain.pricing.RentalPricing
-import com.starter.template.domain.model.Vehicle
-import com.starter.template.domain.model.VehicleSpecs
-import com.starter.template.domain.model.Availability
 import com.starter.template.styles.components.AppScaffold
 import com.starter.template.styles.components.ErrorView
+import com.starter.template.styles.components.HairlineCard
 import com.starter.template.styles.components.LoadingView
 import com.starter.template.styles.components.StatusBadge
 import com.starter.template.styles.previews.ScreenPreview
@@ -40,6 +36,7 @@ import com.starter.template.styles.theme.AppTheme
 import com.starter.template.ui.formatDate
 import com.starter.template.ui.formatMoney
 import com.starter.template.ui.labelRes
+import com.starter.template.ui.previewVehicle
 import com.starter.template.ui.tone
 import org.koin.compose.viewmodel.koinViewModel
 import java.time.LocalDate
@@ -113,36 +110,27 @@ private fun CheckInBody(
             .padding(AppTheme.spacing.screenPadding),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.itemSpacing),
     ) {
-        Card(
-            shape = AppTheme.shape.card,
-            colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                Modifier.padding(AppTheme.spacing.innerPadding),
-                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
+        HairlineCard {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(booking.vehicleName, style = AppTheme.typography.title, color = AppTheme.color.onSurface)
-                    StatusBadge(stringResource(booking.status.labelRes()), booking.status.tone())
-                }
-                Text(booking.code, style = AppTheme.typography.label, color = AppTheme.color.primary)
-                Text(
-                    stringResource(R.string.pass_dates, formatDate(booking.startDate), formatDate(booking.endDate)),
-                    style = AppTheme.typography.body,
-                    color = AppTheme.color.onSurface,
-                )
-                Text(
-                    stringResource(R.string.pickup_label, stringResource(booking.pickupPoint.labelRes())),
-                    style = AppTheme.typography.label,
-                    color = AppTheme.color.onSurfaceVariant,
-                )
-                Text(formatMoney(booking.price.totalCents), style = AppTheme.typography.body, color = AppTheme.color.onSurface)
+                Text(booking.vehicleName, style = AppTheme.typography.title, color = AppTheme.color.onSurface)
+                StatusBadge(stringResource(booking.status.labelRes()), booking.status.tone())
             }
+            Text(booking.code, style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
+            Text(
+                stringResource(R.string.pass_dates, formatDate(booking.startDate), formatDate(booking.endDate)),
+                style = AppTheme.typography.body,
+                color = AppTheme.color.onSurface,
+            )
+            Text(
+                stringResource(R.string.pickup_label, stringResource(booking.pickupPoint.labelRes())),
+                style = AppTheme.typography.label,
+                color = AppTheme.color.onSurfaceVariant,
+            )
+            Text(formatMoney(booking.price.totalCents), style = AppTheme.typography.priceSmall, color = AppTheme.color.onSurface)
         }
 
         ChecklistRow(stringResource(R.string.staff_id_verified), state.checklist.idVerified, onIdVerified)
@@ -199,15 +187,7 @@ private fun ChecklistRow(label: String, checked: Boolean, onChecked: (Boolean) -
 @ScreenPreviews
 @Composable
 private fun StaffCheckInPreview() = ScreenPreview {
-    val vehicle = Vehicle(
-        id = "1",
-        name = "Fiat 500",
-        category = VehicleCategory.CAR,
-        dailyRateCents = 6_500,
-        pickupPoint = PickupPoint.LA_SAVINA,
-        availability = Availability.AVAILABLE,
-        specs = VehicleSpecs(),
-    )
+    val vehicle = previewVehicle(name = "Fiat 500", category = VehicleCategory.CAR, low = 5_000, high = 6_500)
     val start = LocalDate.of(2026, 7, 1)
     StaffCheckInContent(
         uiState = StaffCheckInUiState.Success(
@@ -217,7 +197,7 @@ private fun StaffCheckInPreview() = ScreenPreview {
                 vehicleId = vehicle.id,
                 vehicleName = vehicle.name,
                 category = vehicle.category,
-                pickupPoint = vehicle.pickupPoint,
+                pickupPoint = PickupPoint.LA_SAVINA,
                 startDate = start,
                 endDate = start.plusDays(1),
                 extras = emptyList(),

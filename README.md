@@ -6,7 +6,7 @@ The app runs fully offline with in-memory fleet and booking data.
 
 ## What you can try
 
-- Browse scooters, e-bikes, cars and boats, then confirm a reservation with extras
+- Book in four steps: dates and pickup, vehicle, extras, then rules and confirm
 - Open **Bookings** for the QR-style pass and booking code
 - Use **Staff** to check in today's pickups and returns
 - Switch light / dark / system theme and **ES / CA / EN** in Settings
@@ -22,5 +22,6 @@ Debug and sideload builds are signed with `app/lup-rentals-sideload.keystore`, s
 ```
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The signed release APK is written to `app/build/outputs/apk/release/app-release.apk`.
 
 Requires a full JDK 21+ (with `javac`) and the Android SDK. See `CLAUDE.md` for architecture.

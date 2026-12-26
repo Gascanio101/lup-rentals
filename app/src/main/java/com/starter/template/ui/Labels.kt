@@ -3,14 +3,18 @@ package com.starter.template.ui
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.starter.template.R
 import com.starter.template.domain.model.AppLanguage
 import com.starter.template.domain.model.Availability
 import com.starter.template.domain.model.BookingStatus
+import com.starter.template.domain.model.LicenceKind
 import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.RentalExtra
+import com.starter.template.domain.model.Season
 import com.starter.template.domain.model.Transmission
+import com.starter.template.domain.model.Vehicle
 import com.starter.template.domain.model.VehicleCategory
 import com.starter.template.styles.components.BadgeTone
 import java.text.NumberFormat
@@ -31,7 +35,9 @@ fun VehicleCategory.labelRes(): Int = when (this) {
 fun PickupPoint.labelRes(): Int = when (this) {
     PickupPoint.LA_SAVINA -> R.string.pickup_la_savina
     PickupPoint.ES_PUJOLS -> R.string.pickup_es_pujols
-    PickupPoint.SANT_FRANCESC -> R.string.pickup_sant_francesc
+    PickupPoint.MIGJORN -> R.string.pickup_migjorn
+    PickupPoint.ES_CALO -> R.string.pickup_es_calo
+    PickupPoint.HOTEL_DELIVERY -> R.string.pickup_hotel_delivery
 }
 
 @StringRes
@@ -62,11 +68,34 @@ fun BookingStatus.tone(): BadgeTone = when (this) {
 
 @StringRes
 fun RentalExtra.labelRes(): Int = when (this) {
-    RentalExtra.EXTRA_HELMET -> R.string.extra_helmet
-    RentalExtra.FULL_INSURANCE -> R.string.extra_insurance
+    RentalExtra.SCOOTER_EXCESS_WAIVER -> R.string.extra_scooter_waiver
+    RentalExtra.OUT_OF_HOURS -> R.string.extra_out_of_hours
     RentalExtra.CHILD_SEAT -> R.string.extra_child_seat
-    RentalExtra.SNORKEL_PACK -> R.string.extra_snorkel
+    RentalExtra.HOTEL_DELIVERY -> R.string.extra_hotel_delivery
+    RentalExtra.CAR_EXCESS_WAIVER -> R.string.extra_car_waiver
+    RentalExtra.ADDITIONAL_DRIVER -> R.string.extra_additional_driver
+    RentalExtra.YOUNG_DRIVER -> R.string.extra_young_driver
     RentalExtra.SKIPPER -> R.string.extra_skipper
+    RentalExtra.FLAT_FUEL -> R.string.extra_flat_fuel
+    RentalExtra.SNORKEL_COOLER -> R.string.extra_snorkel
+}
+
+@StringRes
+fun LicenceKind.labelRes(): Int = when (this) {
+    LicenceKind.NONE -> R.string.licence_none
+    LicenceKind.AM_OR_B -> R.string.licence_am_or_b
+    LicenceKind.A1_OR_B_3_YEARS -> R.string.licence_a1_or_b
+    LicenceKind.CAR_B -> R.string.licence_car_b
+    LicenceKind.TITULIN_OR_SKIPPER -> R.string.licence_titulin
+    LicenceKind.NAVIGATION_OR_SKIPPER -> R.string.licence_navigation
+    LicenceKind.SKIPPER_INCLUDED -> R.string.licence_skipper_included
+}
+
+@StringRes
+fun Season.labelRes(): Int = when (this) {
+    Season.LOW -> R.string.season_low
+    Season.HIGH -> R.string.season_high
+    Season.MIXED -> R.string.season_mixed
 }
 
 @StringRes
@@ -80,6 +109,22 @@ fun AppLanguage.labelRes(): Int = when (this) {
     AppLanguage.ENGLISH -> R.string.settings_language_en
     AppLanguage.SPANISH -> R.string.settings_language_es
     AppLanguage.CATALAN -> R.string.settings_language_ca
+}
+
+@Composable
+fun vehicleSpecsLine(vehicle: Vehicle): String {
+    val specs = vehicle.specs
+    val parts = buildList {
+        specs.seats?.let { add(pluralStringResource(R.plurals.spec_seats, it, it)) }
+        specs.engineCc?.let { add(stringResource(R.string.spec_engine, it)) }
+        specs.horsepower?.let { add(stringResource(R.string.spec_power, it)) }
+        specs.rangeKm?.let { add(stringResource(R.string.spec_range, it)) }
+        specs.batteryWh?.let { add(stringResource(R.string.spec_battery, it)) }
+        specs.motorWatts?.let { add(stringResource(R.string.spec_motor, it)) }
+        if (specs.electric) add(stringResource(R.string.spec_electric))
+        if (specs.boatHours) add(stringResource(R.string.spec_boat_hours))
+    }
+    return parts.joinToString(" · ")
 }
 
 @Composable

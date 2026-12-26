@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,17 +14,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.starter.template.R
-import com.starter.template.domain.model.Availability
 import com.starter.template.domain.model.Booking
 import com.starter.template.domain.model.BookingStatus
 import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.RentalExtra
-import com.starter.template.domain.model.Vehicle
 import com.starter.template.domain.model.VehicleCategory
-import com.starter.template.domain.model.VehicleSpecs
 import com.starter.template.domain.pricing.RentalPricing
 import com.starter.template.styles.components.AppScaffold
 import com.starter.template.styles.components.ErrorView
+import com.starter.template.styles.components.HairlineCard
 import com.starter.template.styles.components.LoadingView
 import com.starter.template.styles.components.StatusBadge
 import com.starter.template.styles.previews.ScreenPreview
@@ -35,6 +31,7 @@ import com.starter.template.styles.theme.AppTheme
 import com.starter.template.ui.formatDate
 import com.starter.template.ui.formatMoney
 import com.starter.template.ui.labelRes
+import com.starter.template.ui.previewVehicle
 import com.starter.template.ui.tone
 import org.koin.compose.viewmodel.koinViewModel
 import java.time.LocalDate
@@ -75,49 +72,30 @@ private fun PassBody(booking: Booking, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.itemSpacing),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Card(
-            shape = AppTheme.shape.card,
-            colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                Modifier.padding(AppTheme.spacing.innerPadding),
-                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                StatusBadge(stringResource(booking.status.labelRes()), booking.status.tone())
-                QrPass(
-                    code = booking.code,
-                    contentDescription = stringResource(R.string.pass_qr_description),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Text(stringResource(R.string.pass_code), style = AppTheme.typography.caption, color = AppTheme.color.onSurfaceVariant)
-                Text(booking.code, style = AppTheme.typography.headline, color = AppTheme.color.primary)
-            }
+        HairlineCard {
+            StatusBadge(stringResource(booking.status.labelRes()), booking.status.tone())
+            QrPass(
+                code = booking.code,
+                contentDescription = stringResource(R.string.pass_qr_description),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(stringResource(R.string.pass_code), style = AppTheme.typography.caption, color = AppTheme.color.onSurfaceVariant)
+            Text(booking.code, style = AppTheme.typography.headline, color = AppTheme.color.onSurface)
         }
-        Card(
-            shape = AppTheme.shape.card,
-            colors = CardDefaults.cardColors(containerColor = AppTheme.color.surface),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                Modifier.padding(AppTheme.spacing.innerPadding),
-                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
-            ) {
-                PassLine(stringResource(R.string.pass_vehicle), booking.vehicleName)
-                PassLine(
-                    stringResource(R.string.detail_dates),
-                    stringResource(R.string.pass_dates, formatDate(booking.startDate), formatDate(booking.endDate)),
-                )
-                PassLine(stringResource(R.string.pass_pickup), stringResource(booking.pickupPoint.labelRes()))
-                val extras = if (booking.extras.isEmpty()) {
-                    stringResource(R.string.pass_no_extras)
-                } else {
-                    booking.extras.map { stringResource(it.labelRes()) }.joinToString()
-                }
-                PassLine(stringResource(R.string.pass_extras), extras)
-                PassLine(stringResource(R.string.detail_total), formatMoney(booking.price.totalCents))
+        HairlineCard {
+            PassLine(stringResource(R.string.pass_vehicle), booking.vehicleName)
+            PassLine(
+                stringResource(R.string.detail_dates),
+                stringResource(R.string.pass_dates, formatDate(booking.startDate), formatDate(booking.endDate)),
+            )
+            PassLine(stringResource(R.string.pass_pickup), stringResource(booking.pickupPoint.labelRes()))
+            val extras = if (booking.extras.isEmpty()) {
+                stringResource(R.string.pass_no_extras)
+            } else {
+                booking.extras.map { stringResource(it.labelRes()) }.joinToString()
             }
+            PassLine(stringResource(R.string.pass_extras), extras)
+            PassLine(stringResource(R.string.detail_total), formatMoney(booking.price.totalCents))
         }
     }
 }
@@ -133,15 +111,7 @@ private fun PassLine(label: String, value: String) {
 @ScreenPreviews
 @Composable
 private fun BookingPassPreview() = ScreenPreview {
-    val vehicle = Vehicle(
-        id = "1",
-        name = "Zodiac 6m",
-        category = VehicleCategory.BOAT,
-        dailyRateCents = 22_000,
-        pickupPoint = PickupPoint.LA_SAVINA,
-        availability = Availability.AVAILABLE,
-        specs = VehicleSpecs(),
-    )
+    val vehicle = previewVehicle(name = "Zodiac Pro 5M 15 hp", category = VehicleCategory.BOAT, low = 23_000, high = 29_500)
     val start = LocalDate.of(2026, 7, 1)
     BookingPassContent(
         uiState = BookingPassUiState.Success(
@@ -151,11 +121,11 @@ private fun BookingPassPreview() = ScreenPreview {
                 vehicleId = vehicle.id,
                 vehicleName = vehicle.name,
                 category = vehicle.category,
-                pickupPoint = vehicle.pickupPoint,
+                pickupPoint = PickupPoint.LA_SAVINA,
                 startDate = start,
                 endDate = start.plusDays(1),
-                extras = listOf(RentalExtra.SNORKEL_PACK),
-                price = RentalPricing.quote(vehicle, start, start.plusDays(1), setOf(RentalExtra.SNORKEL_PACK)),
+                extras = listOf(RentalExtra.SNORKEL_COOLER),
+                price = RentalPricing.quote(vehicle, start, start.plusDays(1), setOf(RentalExtra.SNORKEL_COOLER)),
                 status = BookingStatus.CONFIRMED,
             ),
         ),
