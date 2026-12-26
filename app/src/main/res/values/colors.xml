@@ -1,0 +1,5 @@
+<resources>
+    <!-- Only used before Compose draws (splash, launcher). In-app colors live in :styles. -->
+    <color name="splash_background">#FFFFFFFF</color>
+    <color name="launcher_background">#FF1D4ED8</color>
+</resources>

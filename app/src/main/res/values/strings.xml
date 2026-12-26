@@ -1,0 +1,182 @@
+<resources>
+    <string name="app_name">Lup Rentals</string>
+    <string name="app_tagline">Scooters, bikes, cars and boats in Formentera</string>
+
+    <string name="nav_fleet">Book</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_staff">Staff</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="error_generic">Something went wrong</string>
+    <string name="retry">Retry</string>
+    <string name="action_ok">OK</string>
+    <string name="fleet_empty">No vehicles match this filter</string>
+    <string name="bookings_empty">You have no bookings yet</string>
+    <string name="staff_empty">Nothing scheduled for today</string>
+
+    <string name="filter_all">All</string>
+    <string name="category_scooter">Scooters</string>
+    <string name="category_ebike">E-Bikes &amp; Bikes</string>
+    <string name="category_car">Cars</string>
+    <string name="category_boat">Boats</string>
+
+    <string name="pickup_la_savina">La Savina Port</string>
+    <string name="pickup_es_pujols">Es Pujols</string>
+    <string name="pickup_migjorn">Migjorn</string>
+    <string name="pickup_es_calo">Es Caló</string>
+    <string name="pickup_hotel_delivery">Hotel delivery</string>
+
+    <string name="availability_available">Available</string>
+    <string name="availability_available_here">Available at this pickup</string>
+    <string name="availability_limited">Limited</string>
+    <string name="availability_unavailable">Unavailable</string>
+
+    <string name="price_per_day">€%1$s / day</string>
+    <string name="price_euros">€%1$s</string>
+    <string name="pickup_label">Pickup: %1$s</string>
+
+    <string name="booking_step_of">Step %1$d of %2$d</string>
+    <string name="booking_dates_prompt">Where and when will you pick up?</string>
+    <string name="booking_dates_clue">Choose your dates and a Formentera pickup point. High season is 1 July to 31 August.</string>
+    <string name="booking_dates_label">Rental dates</string>
+    <string name="booking_pickup_label">Pickup point</string>
+    <string name="booking_pickup_selected">Selected</string>
+    <string name="booking_choose_vehicle">Choose a vehicle</string>
+    <string name="booking_vehicle_prompt">Pick the vehicle that fits this trip</string>
+    <string name="booking_vehicle_clue">Showing rates for %1$s at %2$s · %3$s</string>
+    <string name="booking_select">Select</string>
+    <string name="booking_extras_prompt">Add only what you need</string>
+    <string name="booking_extras_clue">These extras match the %1$s. Included items are already in the price.</string>
+    <string name="booking_included_free">Included free</string>
+    <string name="booking_review_rules">Review &amp; Rules</string>
+    <string name="booking_review_prompt">Read the rental rules, then confirm</string>
+    <string name="booking_review_clue">Check licence, deposit, fuel and island rules before you book.</string>
+
+    <string name="season_low">Low season</string>
+    <string name="season_high">High season</string>
+    <string name="season_mixed">Mixed season</string>
+
+    <string name="detail_dates">Rental dates</string>
+    <plurals name="detail_days">
+        <item quantity="one">1 day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="detail_breakdown">Price breakdown</string>
+    <string name="detail_total">Total</string>
+    <string name="detail_confirm">Confirm booking</string>
+
+    <plurals name="spec_seats">
+        <item quantity="one">1 seat</item>
+        <item quantity="other">%1$d seats</item>
+    </plurals>
+    <string name="spec_engine">%1$d cc</string>
+    <string name="spec_power">%1$d hp</string>
+    <string name="spec_range">%1$d km range</string>
+    <string name="spec_battery">%1$d Wh</string>
+    <string name="spec_motor">%1$d W</string>
+    <string name="spec_electric">Electric</string>
+    <string name="spec_boat_hours">10:00–19:00</string>
+    <string name="spec_automatic">Automatic</string>
+    <string name="spec_manual">Manual</string>
+
+    <string name="licence_none">No licence needed</string>
+    <string name="licence_am_or_b">AM or B licence, 18+</string>
+    <string name="licence_a1_or_b">A1, or B held for 3+ years</string>
+    <string name="licence_car_b">Category B driving licence</string>
+    <string name="licence_titulin">Basic navigation licence (titulín) or a skipper</string>
+    <string name="licence_navigation">Navigation licence or a skipper</string>
+    <string name="licence_skipper_included">Skipper included</string>
+
+    <string name="extra_scooter_waiver">Excess waiver</string>
+    <string name="extra_out_of_hours">Out-of-hours pickup</string>
+    <string name="extra_child_seat">Child / booster seat</string>
+    <string name="extra_hotel_delivery">Hotel delivery</string>
+    <string name="extra_car_waiver">Full excess waiver</string>
+    <string name="extra_additional_driver">Additional driver</string>
+    <string name="extra_young_driver">Young driver 21–24</string>
+    <string name="extra_skipper">Professional skipper</string>
+    <string name="extra_flat_fuel">Flat fuel package</string>
+    <string name="extra_snorkel">Snorkel &amp; cooler kit</string>
+    <string name="extra_price_day">+%1$s / day</string>
+    <string name="extra_price_flat">+%1$s</string>
+
+    <string name="included_scooter_helmets">2 helmets</string>
+    <string name="included_scooter_gloves">Mandatory gloves</string>
+    <string name="included_scooter_lock">Lock</string>
+    <string name="included_basic_insurance">Basic insurance</string>
+    <string name="included_unlimited_km">Unlimited km</string>
+    <string name="included_bike_helmet">Helmet</string>
+    <string name="included_bike_lock">Heavy-duty lock</string>
+    <string name="included_car_cdw">Basic CDW insurance</string>
+    <string name="included_ev_illetes">Free Ses Illetes access</string>
+    <string name="included_ev_parking">Free regulated parking</string>
+    <string name="included_boat_bimini">Bimini shade</string>
+    <string name="included_boat_safety">Safety gear</string>
+    <string name="included_boat_briefing">10-min harbor briefing</string>
+
+    <string name="rule_licence_title">Licence &amp; age required</string>
+    <string name="rule_min_age">Minimum age %1$d.</string>
+    <string name="rule_boat_decree">From 1 Oct 2026, Spain’s Royal Decree 1188/2025 requires at least a basic navigation licence (titulín) or a skipper for every motorboat, including 15 hp boats.</string>
+    <string name="rule_deposit_title">Deposit &amp; excess</string>
+    <string name="rule_deposit_standard">A deposit of %1$s is held on your card. The excess waiver was not selected.</string>
+    <string name="rule_deposit_waiver">Excess waiver selected. The deposit drops to %1$s.</string>
+    <string name="rule_fuel_title">Fuel / charging policy</string>
+    <string name="rule_fuel_scooter">Return the scooter with the same fuel level. A missing-fuel fee is €8.</string>
+    <string name="rule_fuel_ev_scooter">Return the electric scooter charged. Ses Illetes access is free.</string>
+    <string name="rule_fuel_bike">Return the bike with the battery charged if it is electric.</string>
+    <string name="rule_fuel_car">Return the car with the same fuel level. A missing-fuel fee is €20.</string>
+    <string name="rule_fuel_ev_car">Return the EV charged. Ses Illetes access and regulated parking are free.</string>
+    <string name="rule_fuel_boat_flat">Flat fuel package selected: €35 covers fuel for this 15 hp boat.</string>
+    <string name="rule_fuel_boat_metered">Boat fuel is metered unless you chose the flat fuel package. Return with the same fuel level or pay for what you used.</string>
+    <string name="rule_pickup_title">Pickup &amp; island rules</string>
+    <string name="rule_pickup_body">Bring your original licence, ID or passport, and a payment card. Vehicles cannot leave Formentera. Free cancellation up to 24 hours before pickup.</string>
+
+    <string name="bookings_active">Active</string>
+    <string name="bookings_completed">Completed</string>
+    <string name="status_confirmed">Confirmed</string>
+    <string name="status_picked_up">Picked Up</string>
+    <string name="status_returned">Returned</string>
+
+    <string name="pass_title">Boarding pass</string>
+    <string name="pass_code">Booking code</string>
+    <string name="pass_vehicle">Vehicle</string>
+    <string name="pass_pickup">Pickup</string>
+    <string name="pass_dates">%1$s → %2$s</string>
+    <string name="pass_extras">Extras</string>
+    <string name="pass_no_extras">No extras</string>
+    <string name="pass_qr_description">Reservation QR code</string>
+
+    <string name="staff_pickups">Today\'s pickups</string>
+    <string name="staff_returns">Today\'s returns</string>
+    <string name="staff_checkin_title">Check-in</string>
+    <string name="staff_id_verified">ID verified</string>
+    <string name="staff_deposit">Deposit confirmed</string>
+    <string name="staff_notes">Condition notes</string>
+    <string name="staff_notes_hint">Scratches, fuel, accessories…</string>
+    <string name="staff_mark_picked_up">Mark as Picked Up</string>
+    <string name="staff_mark_returned">Mark as Returned</string>
+    <string name="staff_need_checklist">Verify ID and deposit before pickup</string>
+    <string name="staff_save_notes">Save notes</string>
+
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_ca">Català</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_updates">Updates</string>
+    <string name="settings_check_updates">Check for updates</string>
+    <string name="settings_update_idle">Looks at GitHub Releases for a newer APK</string>
+    <string name="settings_update_checking">Checking for updates…</string>
+    <string name="settings_update_up_to_date">You\'re up to date</string>
+    <string name="settings_update_unreachable">Couldn\'t reach GitHub Releases. The repo may be private or offline.</string>
+    <string name="settings_update_failed">Couldn\'t check for updates. Try again in a moment.</string>
+    <string name="update_available">Update available: %1$s</string>
+    <string name="update_action">Update</string>
+    <string name="update_dismiss">Dismiss</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_downloading_percent">Downloading… %1$d%%</string>
+</resources>

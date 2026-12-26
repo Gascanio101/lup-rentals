@@ -1,0 +1,184 @@
+<resources>
+    <string name="app_name">Lup Rentals</string>
+    <string name="app_tagline">Escúters, bicis, cotxes i barques a Formentera</string>
+
+    <string name="nav_fleet">Reservar</string>
+    <string name="nav_bookings">Reserves</string>
+    <string name="nav_staff">Personal</string>
+    <string name="nav_settings">Configuració</string>
+
+    <string name="error_generic">Alguna cosa ha anat malament</string>
+    <string name="retry">Torna-ho a provar</string>
+    <string name="action_ok">D\'acord</string>
+    <string name="fleet_empty">Cap vehicle coincideix amb aquest filtre</string>
+    <string name="bookings_empty">Encara no tens reserves</string>
+    <string name="staff_empty">Res programat per avui</string>
+
+    <string name="filter_all">Tots</string>
+    <string name="category_scooter">Escúters</string>
+    <string name="category_ebike">Bicis elèctriques i bicis</string>
+    <string name="category_car">Cotxes</string>
+    <string name="category_boat">Barques</string>
+
+    <string name="pickup_la_savina">Port de La Savina</string>
+    <string name="pickup_es_pujols">Es Pujols</string>
+    <string name="pickup_migjorn">Migjorn</string>
+    <string name="pickup_es_calo">Es Caló</string>
+    <string name="pickup_hotel_delivery">Lliurament a l\'hotel</string>
+
+    <string name="availability_available">Disponible</string>
+    <string name="availability_available_here">Disponible en aquest punt</string>
+    <string name="availability_limited">Poques unitats</string>
+    <string name="availability_unavailable">No disponible</string>
+
+    <string name="price_per_day">%1$s € / dia</string>
+    <string name="price_euros">%1$s €</string>
+    <string name="pickup_label">Recollida: %1$s</string>
+
+    <string name="booking_step_of">Pas %1$d de %2$d</string>
+    <string name="booking_dates_prompt">On i quan el recolliràs?</string>
+    <string name="booking_dates_clue">Tria les dates i un punt de recollida a Formentera. La temporada alta és de l\'1 de juliol al 31 d\'agost.</string>
+    <string name="booking_dates_label">Dates de lloguer</string>
+    <string name="booking_pickup_label">Punt de recollida</string>
+    <string name="booking_pickup_selected">Seleccionat</string>
+    <string name="booking_choose_vehicle">Tria un vehicle</string>
+    <string name="booking_vehicle_prompt">Tria el vehicle per a aquest viatge</string>
+    <string name="booking_vehicle_clue">Tarifes per al %1$s a %2$s · %3$s</string>
+    <string name="booking_select">Selecciona</string>
+    <string name="booking_extras_prompt">Afegeix només el que necessites</string>
+    <string name="booking_extras_clue">Aquests extres corresponen a %1$s. El que està inclòs ja és al preu.</string>
+    <string name="booking_included_free">Inclòs gratis</string>
+    <string name="booking_review_rules">Revisa i normes</string>
+    <string name="booking_review_prompt">Llegeix les normes del lloguer i confirma</string>
+    <string name="booking_review_clue">Revisa llicència, fiança, combustible i normes de l\'illa abans de reservar.</string>
+
+    <string name="season_low">Temporada baixa</string>
+    <string name="season_high">Temporada alta</string>
+    <string name="season_mixed">Temporada mixta</string>
+
+    <string name="detail_dates">Dates de lloguer</string>
+    <plurals name="detail_days">
+        <item quantity="one">1 dia</item>
+        <item quantity="many">%1$d dies</item>
+        <item quantity="other">%1$d dies</item>
+    </plurals>
+    <string name="detail_breakdown">Desglossament del preu</string>
+    <string name="detail_total">Total</string>
+    <string name="detail_confirm">Confirmar reserva</string>
+
+    <plurals name="spec_seats">
+        <item quantity="one">1 plaça</item>
+        <item quantity="many">%1$d places</item>
+        <item quantity="other">%1$d places</item>
+    </plurals>
+    <string name="spec_engine">%1$d cc</string>
+    <string name="spec_power">%1$d CV</string>
+    <string name="spec_range">%1$d km d\'autonomia</string>
+    <string name="spec_battery">%1$d Wh</string>
+    <string name="spec_motor">%1$d W</string>
+    <string name="spec_electric">Elèctric</string>
+    <string name="spec_boat_hours">10:00–19:00</string>
+    <string name="spec_automatic">Automàtic</string>
+    <string name="spec_manual">Manual</string>
+
+    <string name="licence_none">No cal llicència</string>
+    <string name="licence_am_or_b">Llicència AM o B, 18+</string>
+    <string name="licence_a1_or_b">A1, o B amb 3+ anys</string>
+    <string name="licence_car_b">Permís de conduir B</string>
+    <string name="licence_titulin">Titulí o patró</string>
+    <string name="licence_navigation">Llicència de navegació o patró</string>
+    <string name="licence_skipper_included">Patró inclòs</string>
+
+    <string name="extra_scooter_waiver">Franquícia</string>
+    <string name="extra_out_of_hours">Recollida fora d\'horari</string>
+    <string name="extra_child_seat">Cadireta / alçador infantil</string>
+    <string name="extra_hotel_delivery">Lliurament a l\'hotel</string>
+    <string name="extra_car_waiver">Franquícia a tot risc</string>
+    <string name="extra_additional_driver">Conductor addicional</string>
+    <string name="extra_young_driver">Conductor jove 21–24</string>
+    <string name="extra_skipper">Patró professional</string>
+    <string name="extra_flat_fuel">Paquet de combustible</string>
+    <string name="extra_snorkel">Kit de snorkel i nevera</string>
+    <string name="extra_price_day">+%1$s / dia</string>
+    <string name="extra_price_flat">+%1$s</string>
+
+    <string name="included_scooter_helmets">2 cascs</string>
+    <string name="included_scooter_gloves">Guants obligatoris</string>
+    <string name="included_scooter_lock">Cadenat</string>
+    <string name="included_basic_insurance">Assegurança bàsica</string>
+    <string name="included_unlimited_km">Quilòmetres il·limitats</string>
+    <string name="included_bike_helmet">Casc</string>
+    <string name="included_bike_lock">Cadenat resistent</string>
+    <string name="included_car_cdw">Assegurança CDW bàsica</string>
+    <string name="included_ev_illetes">Accés gratuït a Ses Illetes</string>
+    <string name="included_ev_parking">Aparcament regulat gratuït</string>
+    <string name="included_boat_bimini">Toldo bimini</string>
+    <string name="included_boat_safety">Equip de seguretat</string>
+    <string name="included_boat_briefing">Brífing de 10 min al port</string>
+
+    <string name="rule_licence_title">Llicència i edat necessàries</string>
+    <string name="rule_min_age">Edat mínima %1$d.</string>
+    <string name="rule_boat_decree">Des de l\'1 oct 2026, el Reial decret 1188/2025 exigeix almenys el titulí o un patró per a qualsevol embarcació a motor, també les de 15 CV.</string>
+    <string name="rule_deposit_title">Fiança i franquícia</string>
+    <string name="rule_deposit_standard">Es reté una fiança de %1$s a la teva targeta. No s\'ha seleccionat la franquícia.</string>
+    <string name="rule_deposit_waiver">Franquícia seleccionada. La fiança baixa a %1$s.</string>
+    <string name="rule_fuel_title">Combustible / càrrega</string>
+    <string name="rule_fuel_scooter">Torna l\'escúter amb el mateix nivell de combustible. La taxa per manca de combustible és 8 €.</string>
+    <string name="rule_fuel_ev_scooter">Torna l\'escúter elèctric carregat. L\'accés a Ses Illetes és gratuït.</string>
+    <string name="rule_fuel_bike">Torna la bici amb la bateria carregada si és elèctrica.</string>
+    <string name="rule_fuel_car">Torna el cotxe amb el mateix nivell de combustible. La taxa per manca de combustible és 20 €.</string>
+    <string name="rule_fuel_ev_car">Torna l\'elèctric carregat. L\'accés a Ses Illetes i l\'aparcament regulat són gratuïts.</string>
+    <string name="rule_fuel_boat_flat">Paquet de combustible seleccionat: 35 € cobreixen el combustible d\'aquesta barca de 15 CV.</string>
+    <string name="rule_fuel_boat_metered">El combustible de la barca es mesura si no tries el paquet pla. Torna-la amb el mateix nivell o paga el que hagis fet servir.</string>
+    <string name="rule_pickup_title">Recollida i normes de l\'illa</string>
+    <string name="rule_pickup_body">Porta el permís original, DNI o passaport i una targeta de pagament. Els vehicles no poden sortir de Formentera. Cancel·lació gratuïta fins a 24 h abans de la recollida.</string>
+
+    <string name="bookings_active">Actives</string>
+    <string name="bookings_completed">Completades</string>
+    <string name="status_confirmed">Confirmada</string>
+    <string name="status_picked_up">Recollida</string>
+    <string name="status_returned">Retornada</string>
+
+    <string name="pass_title">Passi de reserva</string>
+    <string name="pass_code">Codi de reserva</string>
+    <string name="pass_vehicle">Vehicle</string>
+    <string name="pass_pickup">Recollida</string>
+    <string name="pass_dates">%1$s → %2$s</string>
+    <string name="pass_extras">Extres</string>
+    <string name="pass_no_extras">Sense extres</string>
+    <string name="pass_qr_description">Codi QR de la reserva</string>
+
+    <string name="staff_pickups">Recollides d\'avui</string>
+    <string name="staff_returns">Devolucions d\'avui</string>
+    <string name="staff_checkin_title">Check-in</string>
+    <string name="staff_id_verified">Document verificat</string>
+    <string name="staff_deposit">Fiança confirmada</string>
+    <string name="staff_notes">Notes d\'estat</string>
+    <string name="staff_notes_hint">Rascades, combustible, accessoris…</string>
+    <string name="staff_mark_picked_up">Marcar com a recollida</string>
+    <string name="staff_mark_returned">Marcar com a retornada</string>
+    <string name="staff_need_checklist">Verifica el document i la fiança abans de la recollida</string>
+    <string name="staff_save_notes">Desar notes</string>
+
+    <string name="settings_appearance">Aparença</string>
+    <string name="settings_theme_system">Predeterminat del sistema</string>
+    <string name="settings_theme_light">Clar</string>
+    <string name="settings_theme_dark">Fosc</string>
+    <string name="settings_language">Llengua</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_ca">Català</string>
+    <string name="settings_version">Versió %1$s</string>
+    <string name="settings_updates">Actualitzacions</string>
+    <string name="settings_check_updates">Cerca actualitzacions</string>
+    <string name="settings_update_idle">Consulta GitHub Releases per un APK més recent</string>
+    <string name="settings_update_checking">Cercant actualitzacions…</string>
+    <string name="settings_update_up_to_date">Ja tens la darrera versió</string>
+    <string name="settings_update_unreachable">No s\'ha pogut accedir a GitHub Releases. El repositori pot ser privat o no hi ha connexió.</string>
+    <string name="settings_update_failed">No s\'han pogut cercar actualitzacions. Torna-ho a provar d\'aquí un moment.</string>
+    <string name="update_available">Actualització disponible: %1$s</string>
+    <string name="update_action">Actualitza</string>
+    <string name="update_dismiss">Tanca</string>
+    <string name="update_downloading">Baixant…</string>
+    <string name="update_downloading_percent">Baixant… %1$d%%</string>
+</resources>
