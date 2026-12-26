@@ -8,16 +8,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DateRangePicker
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -25,23 +21,18 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.starter.template.R
 import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.RentalExtra
+import com.starter.template.domain.model.Season
 import com.starter.template.domain.model.Vehicle
 import com.starter.template.domain.model.VehicleCategory
 import com.starter.template.domain.pricing.RentalPricing
@@ -59,9 +50,7 @@ import com.starter.template.ui.labelRes
 import com.starter.template.ui.tone
 import com.starter.template.ui.vehicleSpecsLine
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
 
 @Composable
 fun BookingFlowScreen(
@@ -79,8 +68,10 @@ fun BookingFlowScreen(
     BookingFlowContent(
         uiState = uiState,
         onRetry = viewModel::load,
-        onDates = viewModel::setDates,
-        onPickup = viewModel::setPickup,
+        onDateTap = viewModel::onCalendarDateTapped,
+        onClearDates = viewModel::clearDates,
+        onStorePickup = viewModel::selectStorePickup,
+        onHotelDelivery = viewModel::selectHotelDelivery,
         onContinueToVehicles = viewModel::continueToVehicles,
         onCategory = viewModel::selectCategory,
         onSelectVehicle = viewModel::selectVehicle,
@@ -95,8 +86,10 @@ fun BookingFlowScreen(
 fun BookingFlowContent(
     uiState: BookingFlowUiState,
     onRetry: () -> Unit,
-    onDates: (LocalDate, LocalDate) -> Unit,
-    onPickup: (PickupPoint) -> Unit,
+    onDateTap: (LocalDate) -> Unit,
+    onClearDates: () -> Unit,
+    onStorePickup: (PickupPoint) -> Unit,
+    onHotelDelivery: () -> Unit,
     onContinueToVehicles: () -> Unit,
     onCategory: (VehicleCategory?) -> Unit,
     onSelectVehicle: (Vehicle) -> Unit,
@@ -118,7 +111,15 @@ fun BookingFlowContent(
                 modifier = modifier,
             )
             is BookingFlowUiState.Ready -> when (uiState.step) {
-                BookingStep.DATES -> DatesStep(uiState, onDates, onPickup, onContinueToVehicles, modifier)
+                BookingStep.DATES -> DatesStep(
+                    uiState,
+                    onDateTap,
+                    onClearDates,
+                    onStorePickup,
+                    onHotelDelivery,
+                    onContinueToVehicles,
+                    modifier,
+                )
                 BookingStep.VEHICLE -> VehicleStep(uiState, onCategory, onSelectVehicle, modifier)
                 BookingStep.EXTRAS -> ExtrasStep(uiState, onToggleExtra, onContinueToReview, modifier)
                 BookingStep.REVIEW -> ReviewStep(uiState, onConfirm, modifier)
@@ -145,16 +146,16 @@ private fun StepHeader(step: BookingStep) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DatesStep(
     state: BookingFlowUiState.Ready,
-    onDates: (LocalDate, LocalDate) -> Unit,
-    onPickup: (PickupPoint) -> Unit,
+    onDateTap: (LocalDate) -> Unit,
+    onClearDates: () -> Unit,
+    onStorePickup: (PickupPoint) -> Unit,
+    onHotelDelivery: () -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showPicker by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -162,66 +163,29 @@ private fun DatesStep(
             .padding(AppTheme.spacing.screenPadding),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.itemSpacing),
     ) {
-            StepHeader(BookingStep.DATES)
-            Text(stringResource(R.string.app_tagline), style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
-            Text(stringResource(R.string.booking_dates_prompt), style = AppTheme.typography.headline, color = AppTheme.color.onBackground)
+        StepHeader(BookingStep.DATES)
+        Text(stringResource(R.string.app_tagline), style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
+        Text(stringResource(R.string.booking_dates_prompt), style = AppTheme.typography.headline, color = AppTheme.color.onBackground)
         Text(stringResource(R.string.booking_dates_clue), style = AppTheme.typography.body, color = AppTheme.color.onSurfaceVariant)
-        HairlineCard(onClick = { showPicker = true }) {
-            Text(stringResource(R.string.booking_dates_label), style = AppTheme.typography.caption, color = AppTheme.color.onSurfaceVariant)
-            Text(
-                stringResource(R.string.pass_dates, formatDate(state.startDate), formatDate(state.endDate)),
-                style = AppTheme.typography.title,
-                color = AppTheme.color.onSurface,
-            )
-            Text(
-                pluralStringResource(R.plurals.detail_days, state.days, state.days),
-                style = AppTheme.typography.body,
-                color = AppTheme.color.onSurface,
-            )
-            Text(stringResource(state.season.labelRes()), style = AppTheme.typography.label, color = AppTheme.color.onSurfaceVariant)
-        }
-        Text(stringResource(R.string.booking_pickup_label), style = AppTheme.typography.title, color = AppTheme.color.onBackground)
-        PickupPoint.entries.forEach { point ->
-            val selected = point == state.pickupPoint
-            HairlineCard(onClick = { onPickup(point) }) {
-                Text(
-                    stringResource(point.labelRes()),
-                    style = AppTheme.typography.body,
-                    color = if (selected) AppTheme.color.primary else AppTheme.color.onSurface,
-                )
-                if (selected) {
-                    Text(stringResource(R.string.booking_pickup_selected), style = AppTheme.typography.caption, color = AppTheme.color.primary)
-                }
-            }
-        }
+        CalendarDateCard(
+            today = state.today,
+            selection = state.dateSelection,
+            days = state.days,
+            season = state.season,
+            onDateTap = onDateTap,
+            onClearDates = onClearDates,
+        )
+        PickupMapCard(
+            selected = state.pickupPoint,
+            onStore = onStorePickup,
+            onHotelDelivery = onHotelDelivery,
+        )
         Button(
             onClick = onContinue,
             enabled = state.canContinueFromDates,
             modifier = Modifier.fillMaxWidth(),
             shape = AppTheme.shape.button,
         ) { Text(stringResource(R.string.booking_choose_vehicle)) }
-    }
-
-    if (showPicker) {
-        val pickerState = rememberDateRangePickerState(
-            initialSelectedStartDateMillis = state.startDate.toUtcMillis(),
-            initialSelectedEndDateMillis = state.endDate.toUtcMillis(),
-        )
-        DatePickerDialog(
-            onDismissRequest = { showPicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        val start = pickerState.selectedStartDateMillis?.toUtcDate()
-                        val end = pickerState.selectedEndDateMillis?.toUtcDate() ?: start
-                        if (start != null && end != null) onDates(start, end)
-                        showPicker = false
-                    },
-                ) { Text(stringResource(R.string.action_ok)) }
-            },
-        ) {
-            DateRangePicker(state = pickerState, modifier = Modifier.height(480.dp))
-        }
     }
 }
 
@@ -232,6 +196,8 @@ private fun VehicleStep(
     onSelectVehicle: (Vehicle) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val startDate = state.startDate ?: return
+    val season = state.season ?: return
     Column(modifier.fillMaxSize()) {
         Column(
             Modifier.padding(horizontal = AppTheme.spacing.screenPadding, vertical = AppTheme.spacing.itemSpacing),
@@ -242,9 +208,9 @@ private fun VehicleStep(
             Text(
                 stringResource(
                     R.string.booking_vehicle_clue,
-                    formatDate(state.startDate),
+                    formatDate(startDate),
                     stringResource(state.pickupPoint.labelRes()),
-                    stringResource(state.season.labelRes()),
+                    stringResource(season.labelRes()),
                 ),
                 style = AppTheme.typography.body,
                 color = AppTheme.color.onSurfaceVariant,
@@ -272,14 +238,11 @@ private fun VehicleStep(
                 VehicleChoiceCard(
                     vehicle = vehicle,
                     seasonRateCents = vehicle.rateCents(
-                        if (state.season == com.starter.template.domain.model.Season.HIGH) {
-                            com.starter.template.domain.model.Season.HIGH
-                        } else {
-                            com.starter.template.domain.model.Season.LOW
-                        },
+                        if (season == Season.HIGH) Season.HIGH else Season.LOW,
                     ).let { lowOrHigh ->
-                        if (state.season == com.starter.template.domain.model.Season.MIXED) {
-                            RentalPricing.quote(vehicle, state.startDate, state.endDate, emptySet()).dailyRateCents
+                        val endDate = state.endDate
+                        if (season == Season.MIXED && endDate != null) {
+                            RentalPricing.quote(vehicle, startDate, endDate, emptySet()).dailyRateCents
                         } else {
                             lowOrHigh
                         }
@@ -558,9 +521,3 @@ private fun PriceLine(label: String, value: String, emphasize: Boolean = false) 
         )
     }
 }
-
-private fun LocalDate.toUtcMillis(): Long =
-    atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-
-private fun Long.toUtcDate(): LocalDate =
-    Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLocalDate()
