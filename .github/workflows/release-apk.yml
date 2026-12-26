@@ -1,0 +1,43 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Read version name
+        id: version
+        run: |
+          version="$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -n1)"
+          echo "name=${version}" >> "$GITHUB_OUTPUT"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v${version}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build sideload-signed APK
+        run: ./gradlew assembleDebug
+      - name: Name APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk "lup-rentals-${{ steps.version.outputs.name }}.apk"
+      - name: Upload APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Lup Rentals ${{ steps.version.outputs.tag }}
+          files: lup-rentals-${{ steps.version.outputs.name }}.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true

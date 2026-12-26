@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">Lup Rentals</string>
+    <string name="app_tagline">Escúters, bicis, cotxes i barques a Formentera</string>
+
+    <string name="nav_fleet">Flota</string>
+    <string name="nav_bookings">Reserves</string>
+    <string name="nav_staff">Personal</string>
+    <string name="nav_settings">Configuració</string>
+
+    <string name="error_generic">Alguna cosa ha anat malament</string>
+    <string name="retry">Torna-ho a provar</string>
+    <string name="action_ok">D\'acord</string>
+    <string name="fleet_empty">Cap vehicle coincideix amb aquest filtre</string>
+    <string name="bookings_empty">Encara no tens reserves</string>
+    <string name="staff_empty">Res programat per avui</string>
+
+    <string name="filter_all">Tots</string>
+    <string name="category_scooter">Escúters</string>
+    <string name="category_ebike">Bicis elèctriques</string>
+    <string name="category_car">Cotxes</string>
+    <string name="category_boat">Barques</string>
+
+    <string name="pickup_la_savina">La Savina</string>
+    <string name="pickup_es_pujols">Es Pujols</string>
+    <string name="pickup_sant_francesc">Sant Francesc</string>
+
+    <string name="availability_available">Disponible</string>
+    <string name="availability_limited">Poques unitats</string>
+    <string name="availability_unavailable">No disponible</string>
+
+    <string name="price_per_day">%1$s € / dia</string>
+    <string name="price_euros">%1$s €</string>
+    <string name="pickup_label">Recollida: %1$s</string>
+
+    <string name="detail_specs">Fitxa</string>
+    <string name="detail_dates">Dates de lloguer</string>
+    <string name="detail_start">Inici</string>
+    <string name="detail_duration">Durada</string>
+    <string name="detail_end">Devolució</string>
+    <plurals name="detail_days">
+        <item quantity="one">1 dia</item>
+        <item quantity="other">%1$d dies</item>
+    </plurals>
+    <string name="detail_extras">Extres opcionals</string>
+    <string name="detail_breakdown">Desglossament del preu</string>
+    <plurals name="detail_rental_line">
+        <item quantity="one">%1$s × 1 dia</item>
+        <item quantity="other">%1$s × %2$d dies</item>
+    </plurals>
+    <string name="detail_total">Total</string>
+    <string name="detail_confirm">Confirmar reserva</string>
+    <string name="detail_unavailable">Aquest vehicle no està disponible ara</string>
+    <string name="detail_decrease_days">Menys dies</string>
+    <string name="detail_increase_days">Més dies</string>
+
+    <plurals name="spec_seats">
+        <item quantity="one">1 plaça</item>
+        <item quantity="other">%1$d places</item>
+    </plurals>
+    <string name="spec_engine">%1$d cc</string>
+    <string name="spec_power">%1$d CV</string>
+    <string name="spec_range">%1$d km d\'autonomia</string>
+    <string name="spec_length">%1$s m</string>
+    <string name="spec_license_required">Cal llicència</string>
+    <string name="spec_license_free">Sense llicència nàutica</string>
+    <string name="spec_automatic">Automàtic</string>
+    <string name="spec_manual">Manual</string>
+
+    <string name="extra_helmet">Casc extra</string>
+    <string name="extra_insurance">Assegurança a tot risc</string>
+    <string name="extra_child_seat">Cadireta infantil</string>
+    <string name="extra_snorkel">Pack de snorkel</string>
+    <string name="extra_skipper">Patró</string>
+    <string name="extra_price">+%1$s / dia</string>
+
+    <string name="bookings_active">Actives</string>
+    <string name="bookings_completed">Completades</string>
+    <string name="status_confirmed">Confirmada</string>
+    <string name="status_picked_up">Recollida</string>
+    <string name="status_returned">Retornada</string>
+
+    <string name="pass_title">Passi de reserva</string>
+    <string name="pass_code">Codi de reserva</string>
+    <string name="pass_vehicle">Vehicle</string>
+    <string name="pass_pickup">Recollida</string>
+    <string name="pass_dates">%1$s → %2$s</string>
+    <string name="pass_extras">Extres</string>
+    <string name="pass_no_extras">Sense extres</string>
+    <string name="pass_qr_description">Codi QR de la reserva</string>
+
+    <string name="staff_pickups">Recollides d\'avui</string>
+    <string name="staff_returns">Devolucions d\'avui</string>
+    <string name="staff_checkin_title">Check-in</string>
+    <string name="staff_id_verified">Document verificat</string>
+    <string name="staff_deposit">Fiança confirmada</string>
+    <string name="staff_notes">Notes d\'estat</string>
+    <string name="staff_notes_hint">Rascades, combustible, accessoris…</string>
+    <string name="staff_mark_picked_up">Marcar com a recollida</string>
+    <string name="staff_mark_returned">Marcar com a retornada</string>
+    <string name="staff_need_checklist">Verifica el document i la fiança abans de la recollida</string>
+    <string name="staff_save_notes">Desar notes</string>
+
+    <string name="settings_appearance">Aparença</string>
+    <string name="settings_theme_system">Predeterminat del sistema</string>
+    <string name="settings_theme_light">Clar</string>
+    <string name="settings_theme_dark">Fosc</string>
+    <string name="settings_language">Llengua</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_ca">Català</string>
+    <string name="settings_version">Versió %1$s</string>
+    <string name="settings_updates">Actualitzacions</string>
+    <string name="settings_check_updates">Cerca actualitzacions</string>
+    <string name="settings_update_idle">Consulta GitHub Releases per un APK més recent</string>
+    <string name="settings_update_checking">Cercant actualitzacions…</string>
+    <string name="settings_update_up_to_date">Ja tens la darrera versió</string>
+    <string name="settings_update_unreachable">No s\'ha pogut accedir a GitHub Releases. El repositori pot ser privat o no hi ha connexió.</string>
+    <string name="settings_update_failed">No s\'han pogut cercar actualitzacions. Torna-ho a provar d\'aquí un moment.</string>
+    <string name="update_available">Actualització disponible: %1$s</string>
+    <string name="update_action">Actualitza</string>
+    <string name="update_dismiss">Tanca</string>
+    <string name="update_downloading">Baixant…</string>
+    <string name="update_downloading_percent">Baixant… %1$d%%</string>
+</resources>

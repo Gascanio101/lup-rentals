@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">Lup Rentals</string>
+    <string name="app_tagline">Scooters, bikes, cars and boats in Formentera</string>
+
+    <string name="nav_fleet">Fleet</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_staff">Staff</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="error_generic">Something went wrong</string>
+    <string name="retry">Retry</string>
+    <string name="action_ok">OK</string>
+    <string name="fleet_empty">No vehicles match this filter</string>
+    <string name="bookings_empty">You have no bookings yet</string>
+    <string name="staff_empty">Nothing scheduled for today</string>
+
+    <string name="filter_all">All</string>
+    <string name="category_scooter">Scooters</string>
+    <string name="category_ebike">E-Bikes</string>
+    <string name="category_car">Cars</string>
+    <string name="category_boat">Boats</string>
+
+    <string name="pickup_la_savina">La Savina</string>
+    <string name="pickup_es_pujols">Es Pujols</string>
+    <string name="pickup_sant_francesc">Sant Francesc</string>
+
+    <string name="availability_available">Available</string>
+    <string name="availability_limited">Limited</string>
+    <string name="availability_unavailable">Unavailable</string>
+
+    <string name="price_per_day">€%1$s / day</string>
+    <string name="price_euros">€%1$s</string>
+    <string name="pickup_label">Pickup: %1$s</string>
+
+    <string name="detail_specs">Specs</string>
+    <string name="detail_dates">Rental dates</string>
+    <string name="detail_start">Start</string>
+    <string name="detail_duration">Duration</string>
+    <string name="detail_end">Return</string>
+    <plurals name="detail_days">
+        <item quantity="one">1 day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="detail_extras">Optional extras</string>
+    <string name="detail_breakdown">Price breakdown</string>
+    <plurals name="detail_rental_line">
+        <item quantity="one">%1$s × 1 day</item>
+        <item quantity="other">%1$s × %2$d days</item>
+    </plurals>
+    <string name="detail_total">Total</string>
+    <string name="detail_confirm">Confirm Reservation</string>
+    <string name="detail_unavailable">This vehicle is currently unavailable</string>
+    <string name="detail_decrease_days">Fewer days</string>
+    <string name="detail_increase_days">More days</string>
+
+    <plurals name="spec_seats">
+        <item quantity="one">1 seat</item>
+        <item quantity="other">%1$d seats</item>
+    </plurals>
+    <string name="spec_engine">%1$d cc</string>
+    <string name="spec_power">%1$d hp</string>
+    <string name="spec_range">%1$d km range</string>
+    <string name="spec_length">%1$s m</string>
+    <string name="spec_license_required">License required</string>
+    <string name="spec_license_free">No boat license needed</string>
+    <string name="spec_automatic">Automatic</string>
+    <string name="spec_manual">Manual</string>
+
+    <string name="extra_helmet">Extra helmet</string>
+    <string name="extra_insurance">Full insurance</string>
+    <string name="extra_child_seat">Child seat</string>
+    <string name="extra_snorkel">Snorkel pack</string>
+    <string name="extra_skipper">Skipper</string>
+    <string name="extra_price">+%1$s / day</string>
+
+    <string name="bookings_active">Active</string>
+    <string name="bookings_completed">Completed</string>
+    <string name="status_confirmed">Confirmed</string>
+    <string name="status_picked_up">Picked Up</string>
+    <string name="status_returned">Returned</string>
+
+    <string name="pass_title">Boarding pass</string>
+    <string name="pass_code">Booking code</string>
+    <string name="pass_vehicle">Vehicle</string>
+    <string name="pass_pickup">Pickup</string>
+    <string name="pass_dates">%1$s → %2$s</string>
+    <string name="pass_extras">Extras</string>
+    <string name="pass_no_extras">No extras</string>
+    <string name="pass_qr_description">Reservation QR code</string>
+
+    <string name="staff_pickups">Today\'s pickups</string>
+    <string name="staff_returns">Today\'s returns</string>
+    <string name="staff_checkin_title">Check-in</string>
+    <string name="staff_id_verified">ID verified</string>
+    <string name="staff_deposit">Deposit confirmed</string>
+    <string name="staff_notes">Condition notes</string>
+    <string name="staff_notes_hint">Scratches, fuel, accessories…</string>
+    <string name="staff_mark_picked_up">Mark as Picked Up</string>
+    <string name="staff_mark_returned">Mark as Returned</string>
+    <string name="staff_need_checklist">Verify ID and deposit before pickup</string>
+    <string name="staff_save_notes">Save notes</string>
+
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_ca">Català</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_updates">Updates</string>
+    <string name="settings_check_updates">Check for updates</string>
+    <string name="settings_update_idle">Looks at GitHub Releases for a newer APK</string>
+    <string name="settings_update_checking">Checking for updates…</string>
+    <string name="settings_update_up_to_date">You\'re up to date</string>
+    <string name="settings_update_unreachable">Couldn\'t reach GitHub Releases. The repo may be private or offline.</string>
+    <string name="settings_update_failed">Couldn\'t check for updates. Try again in a moment.</string>
+    <string name="update_available">Update available: %1$s</string>
+    <string name="update_action">Update</string>
+    <string name="update_dismiss">Dismiss</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_downloading_percent">Downloading… %1$d%%</string>
+</resources>
