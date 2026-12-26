@@ -59,6 +59,7 @@ class FleetViewModelTest {
     @Test
     fun `filters vehicles by category and pickup point`() {
         val viewModel = viewModel()
+        viewModel.setDates(today, today.plusDays(2))
         viewModel.continueToVehicles()
         viewModel.selectCategory(VehicleCategory.CAR)
         var state = viewModel.uiState.value as BookingFlowUiState.Ready
@@ -73,6 +74,7 @@ class FleetViewModelTest {
     @Test
     fun `selecting a vehicle moves to extras`() {
         val viewModel = viewModel()
+        viewModel.setDates(today, today.plusDays(2))
         viewModel.continueToVehicles()
         viewModel.selectVehicle(scooter)
         val state = viewModel.uiState.value as BookingFlowUiState.Ready

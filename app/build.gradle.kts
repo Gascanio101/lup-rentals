@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         applicationId = "com.starter.template"
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
 
         buildConfigField("String", "API_BASE_URL", "\"${localProperties.getProperty("api.baseUrl", "https://api.example.com/")}\"")
         buildConfigField("String", "API_KEY", "\"${localProperties.getProperty("api.key", "")}\"")

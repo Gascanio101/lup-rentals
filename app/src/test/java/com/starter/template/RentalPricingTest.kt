@@ -70,6 +70,15 @@ class RentalPricingTest {
     }
 
     @Test
+    fun `a stay that crosses july or september is mixed season`() {
+        assertEquals(Season.MIXED, RentalPricing.seasonFor(LocalDate.of(2026, 6, 29), LocalDate.of(2026, 7, 2)))
+        assertEquals(Season.MIXED, RentalPricing.seasonFor(LocalDate.of(2026, 8, 30), LocalDate.of(2026, 9, 2)))
+        val mixed = RentalPricing.quote(vespa, LocalDate.of(2026, 6, 29), LocalDate.of(2026, 7, 2), emptySet())
+        assertEquals(Season.MIXED, mixed.season)
+        assertEquals(3_900 + 3_900 + 5_100, mixed.rentalCents)
+    }
+
+    @Test
     fun `quote uses high season daily rate`() {
         val quote = RentalPricing.quote(vespa, highStart, highStart.plusDays(2), emptySet())
         assertEquals(2, quote.days)

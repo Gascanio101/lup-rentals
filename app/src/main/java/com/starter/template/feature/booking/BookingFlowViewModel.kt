@@ -4,6 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.starter.template.data.bookings.BookingRepository
 import com.starter.template.data.fleet.FleetRepository
+import com.starter.template.domain.booking.DateRangeSelection
+import com.starter.template.domain.booking.PickupSelection
+import com.starter.template.domain.booking.RentalCalendar
 import com.starter.template.domain.model.PickupPoint
 import com.starter.template.domain.model.PriceBreakdown
 import com.starter.template.domain.model.RentalExtra
@@ -26,8 +29,9 @@ sealed interface BookingFlowUiState {
     data class Ready(
         val step: BookingStep,
         val vehicles: List<Vehicle>,
-        val startDate: LocalDate,
-        val endDate: LocalDate,
+        val today: LocalDate,
+        val startDate: LocalDate?,
+        val endDate: LocalDate?,
         val pickupPoint: PickupPoint,
         val selectedCategory: VehicleCategory?,
         val selectedVehicle: Vehicle?,
@@ -37,8 +41,22 @@ sealed interface BookingFlowUiState {
         val confirmError: Boolean = false,
         val createdBookingId: String? = null,
     ) : BookingFlowUiState {
-        val days: Int get() = RentalPricing.daysBetween(startDate, endDate)
-        val season: Season get() = RentalPricing.seasonFor(startDate, endDate)
+        val dateSelection: DateRangeSelection
+            get() = DateRangeSelection(pickup = startDate, dropoff = endDate)
+        val hasCompleteDates: Boolean
+            get() = startDate != null && endDate != null
+        val days: Int
+            get() = if (startDate != null && endDate != null) {
+                RentalPricing.daysBetween(startDate, endDate)
+            } else {
+                0
+            }
+        val season: Season?
+            get() = if (startDate != null && endDate != null) {
+                RentalPricing.seasonFor(startDate, endDate)
+            } else {
+                null
+            }
         val visibleVehicles: List<Vehicle>
             get() = vehicles
                 .filter { selectedCategory == null || it.category == selectedCategory }
@@ -46,9 +64,11 @@ sealed interface BookingFlowUiState {
         val availableExtras: List<RentalExtra>
             get() = selectedVehicle?.let(RentalPricing::extrasFor).orEmpty()
         val canContinueFromDates: Boolean
-            get() = !endDate.isBefore(startDate)
+            get() = hasCompleteDates && endDate != null && startDate != null && !endDate.isBefore(startDate)
         val canConfirm: Boolean
-            get() = selectedVehicle != null && quote != null && !confirming
+            get() = selectedVehicle != null && quote != null && !confirming && hasCompleteDates
+        val hotelDeliverySelected: Boolean
+            get() = PickupSelection.isHotelDelivery(pickupPoint)
     }
 }
 
@@ -70,12 +90,12 @@ class BookingFlowViewModel(
         viewModelScope.launch {
             _uiState.value = fleet.getVehicles().fold(
                 onSuccess = { vehicles ->
-                    val start = dates.today()
                     BookingFlowUiState.Ready(
                         step = BookingStep.DATES,
                         vehicles = vehicles,
-                        startDate = start,
-                        endDate = start.plusDays(1),
+                        today = dates.today(),
+                        startDate = null,
+                        endDate = null,
                         pickupPoint = PickupPoint.LA_SAVINA,
                         selectedCategory = null,
                         selectedVehicle = null,
@@ -85,6 +105,25 @@ class BookingFlowViewModel(
                 },
                 onFailure = { BookingFlowUiState.Error },
             )
+        }
+    }
+
+    fun onCalendarDateTapped(date: LocalDate) {
+        updateReady { state ->
+            val next = RentalCalendar.tap(state.dateSelection, date, dates.today())
+            requote(
+                state.copy(
+                    startDate = next.pickup,
+                    endDate = next.dropoff,
+                    confirmError = false,
+                ),
+            )
+        }
+    }
+
+    fun clearDates() {
+        updateReady { state ->
+            requote(state.copy(startDate = null, endDate = null, confirmError = false))
         }
     }
 
@@ -113,6 +152,15 @@ class BookingFlowViewModel(
                 ),
             )
         }
+    }
+
+    fun selectStorePickup(point: PickupPoint) {
+        if (!PickupSelection.isStore(point)) return
+        setPickup(PickupSelection.selectStore(point))
+    }
+
+    fun selectHotelDelivery() {
+        setPickup(PickupSelection.selectHotelDelivery())
     }
 
     fun selectCategory(category: VehicleCategory?) {
@@ -172,13 +220,15 @@ class BookingFlowViewModel(
     fun confirm() {
         val state = _uiState.value as? BookingFlowUiState.Ready ?: return
         val vehicle = state.selectedVehicle ?: return
+        val start = state.startDate ?: return
+        val end = state.endDate ?: return
         if (!state.canConfirm) return
         _uiState.value = state.copy(confirming = true, confirmError = false)
         viewModelScope.launch {
             val result = bookings.createBooking(
                 vehicleId = vehicle.id,
-                startDate = state.startDate,
-                endDate = state.endDate,
+                startDate = start,
+                endDate = end,
                 extras = state.extras,
                 pickupPoint = state.pickupPoint,
             )
@@ -195,7 +245,9 @@ class BookingFlowViewModel(
 
     private fun requote(state: BookingFlowUiState.Ready): BookingFlowUiState.Ready {
         val vehicle = state.selectedVehicle ?: return state.copy(quote = null)
-        return state.copy(quote = RentalPricing.quote(vehicle, state.startDate, state.endDate, state.extras))
+        val start = state.startDate ?: return state.copy(quote = null)
+        val end = state.endDate ?: return state.copy(quote = null)
+        return state.copy(quote = RentalPricing.quote(vehicle, start, end, state.extras))
     }
 
     private fun updateReady(transform: (BookingFlowUiState.Ready) -> BookingFlowUiState.Ready) {
