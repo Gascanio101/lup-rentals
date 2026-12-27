@@ -37,7 +37,6 @@
     <string name="booking_step_of">Step %1$d of %2$d</string>
     <string name="booking_dates_prompt">Where and when will you pick up?</string>
     <string name="booking_dates_clue">Choose your dates and a Formentera pickup point. High season is 1 July to 31 August.</string>
-    <string name="booking_dates_label">Rental dates</string>
     <string name="booking_pickup_label">Pickup point</string>
     <string name="booking_choose_vehicle">Choose a vehicle</string>
     <string name="booking_vehicle_prompt">Pick the vehicle that fits this trip</string>
@@ -182,23 +181,15 @@
     <string name="calendar_tap_dropoff">Now tap a drop-off date</string>
     <string name="calendar_pickup_selected">Pickup %1$s</string>
     <string name="calendar_change_dates">Change dates</string>
-    <string name="calendar_show_more_months">Show more months</string>
-    <string name="calendar_show_selected_months">Show selected months</string>
     <string name="calendar_prev_month">Previous month</string>
     <string name="calendar_next_month">Next month</string>
-    <plurals name="calendar_months_between">
-        <item quantity="one">+%1$d month between</item>
-        <item quantity="other">+%1$d months between</item>
-    </plurals>
+    <string name="calendar_select_month">Choose month</string>
 
-    <string name="pickup_map_hint">Tap a store pin on the island map</string>
     <string name="pickup_selected_summary">%1$s · %2$s</string>
     <string name="pickup_la_savina_clue">Ferry port · 09:00–20:00</string>
     <string name="pickup_es_pujols_clue">North coast · 09:00–20:00</string>
     <string name="pickup_migjorn_clue">South coast · 09:00–20:00</string>
     <string name="pickup_es_calo_clue">East coast · 09:00–19:00</string>
     <string name="pickup_hotel_subtitle">We bring your vehicle to your hotel or villa</string>
-    <string name="map_ses_illetes">Ses Illetes</string>
-    <string name="map_estany_pudent">Estany Pudent</string>
-    <string name="map_la_mola">La Mola</string>
+    <string name="map_label_la_savina">La Savina</string>
 </resources>

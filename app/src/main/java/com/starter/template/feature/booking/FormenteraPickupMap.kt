@@ -1,10 +1,5 @@
 package com.starter.template.feature.booking
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -12,37 +7,41 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.starter.template.R
 import com.starter.template.domain.booking.PickupSelection
 import com.starter.template.domain.model.PickupPoint
-import com.starter.template.styles.components.HairlineCard
 import com.starter.template.styles.theme.AppTheme
-import com.starter.template.styles.tokens.BorderWidth
 import com.starter.template.ui.labelRes
 import kotlin.math.roundToInt
 
@@ -54,11 +53,27 @@ private data class StorePin(
 )
 
 private val storePins = listOf(
-    StorePin(PickupPoint.LA_SAVINA, x = 0.20f, y = 0.34f, labelAbove = false),
-    StorePin(PickupPoint.ES_PUJOLS, x = 0.46f, y = 0.24f, labelAbove = true),
-    StorePin(PickupPoint.MIGJORN, x = 0.50f, y = 0.80f, labelAbove = true),
-    StorePin(PickupPoint.ES_CALO, x = 0.76f, y = 0.48f, labelAbove = false),
+    StorePin(PickupPoint.LA_SAVINA, x = 0.20f, y = 0.43f, labelAbove = false),
+    StorePin(PickupPoint.ES_PUJOLS, x = 0.55f, y = 0.39f, labelAbove = true),
+    StorePin(PickupPoint.MIGJORN, x = 0.40f, y = 0.66f, labelAbove = false),
+    StorePin(PickupPoint.ES_CALO, x = 0.78f, y = 0.47f, labelAbove = false),
 )
+
+private val islandPoints = listOf(
+    0.24f to 0.30f, 0.29f to 0.25f, 0.34f to 0.18f, 0.38f to 0.12f,
+    0.41f to 0.13f, 0.41f to 0.22f, 0.43f to 0.29f, 0.50f to 0.32f,
+    0.58f to 0.35f, 0.65f to 0.40f, 0.71f to 0.43f, 0.77f to 0.41f,
+    0.84f to 0.36f, 0.92f to 0.36f, 0.96f to 0.42f, 0.95f to 0.51f,
+    0.90f to 0.57f, 0.82f to 0.58f, 0.75f to 0.55f, 0.68f to 0.54f,
+    0.61f to 0.57f, 0.53f to 0.64f, 0.43f to 0.70f, 0.33f to 0.75f,
+    0.25f to 0.78f, 0.18f to 0.74f, 0.13f to 0.65f, 0.12f to 0.54f,
+    0.15f to 0.44f, 0.19f to 0.36f,
+)
+
+private val PinDiameter = 12.dp
+private val PinTouchSize = 36.dp
+private val LabelGap = 5.dp
+private val MapEdgeMargin = 4.dp
 
 @Composable
 fun PickupMapCard(
@@ -68,15 +83,10 @@ fun PickupMapCard(
     modifier: Modifier = Modifier,
 ) {
     val hotelSelected = PickupSelection.isHotelDelivery(selected)
-    HairlineCard(modifier = modifier) {
+    CompactCard(modifier = modifier) {
         Text(
             stringResource(R.string.booking_pickup_label),
             style = AppTheme.typography.caption,
-            color = AppTheme.color.onSurfaceVariant,
-        )
-        Text(
-            stringResource(R.string.pickup_map_hint),
-            style = AppTheme.typography.body,
             color = AppTheme.color.onSurfaceVariant,
         )
         FormenteraMap(
@@ -85,8 +95,10 @@ fun PickupMapCard(
         )
         Text(
             pickupSummary(selected),
-            style = AppTheme.typography.body,
-            color = AppTheme.color.onSurface,
+            style = AppTheme.typography.caption.copy(fontSize = 12.sp),
+            color = AppTheme.color.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         HotelDeliveryButton(
             selected = hotelSelected,
@@ -97,6 +109,9 @@ fun PickupMapCard(
 
 @Composable
 private fun pickupSummary(selected: PickupPoint): String {
+    if (PickupSelection.isHotelDelivery(selected)) {
+        return stringResource(selected.labelRes())
+    }
     val name = stringResource(selected.labelRes())
     val clue = stringResource(selected.clueRes())
     return stringResource(R.string.pickup_selected_summary, name, clue)
@@ -112,183 +127,251 @@ fun PickupPoint.clueRes(): Int = when (this) {
 }
 
 @Composable
+private fun CompactCard(
+    modifier: Modifier = Modifier,
+    content: ColumnScopeContent,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = AppTheme.shape.card,
+        color = AppTheme.color.surface,
+        border = BorderStroke(1.dp, AppTheme.color.outline),
+        tonalElevation = 0.dp,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            content()
+        }
+    }
+}
+
+private typealias ColumnScopeContent = @Composable () -> Unit
+
+@Composable
 private fun FormenteraMap(
     selected: PickupPoint,
     onStore: (PickupPoint) -> Unit,
 ) {
-    val land = AppTheme.color.surfaceVariant
-    val coast = AppTheme.color.onSurface
-    val lagoon = AppTheme.color.surface
-    val labelColor = AppTheme.color.onSurfaceVariant
-    val water = AppTheme.color.background
-    BoxWithConstraints(
+    val surfaceColor = AppTheme.color.surface
+    val outlineColor = AppTheme.color.onSurfaceVariant
+
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(1.28f)
+            .height(200.dp)
             .clip(AppTheme.shape.card)
-            .background(water)
-            .border(BorderWidth.thin, AppTheme.color.outline, AppTheme.shape.card),
+            .background(AppTheme.color.surfaceVariant.copy(alpha = 0.55f)),
     ) {
-        val mapWidth = constraints.maxWidth.toFloat()
-        val mapHeight = constraints.maxHeight.toFloat()
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
-            fun p(x: Float, y: Float) = Offset(x * w, y * h)
+            fun pt(index: Int): Offset {
+                val (nx, ny) = islandPoints[index]
+                return Offset(nx * w, ny * h)
+            }
 
+            fun midpoint(a: Int, b: Int): Offset {
+                val pa = pt(a)
+                val pb = pt(b)
+                return Offset((pa.x + pb.x) / 2f, (pa.y + pb.y) / 2f)
+            }
+
+            val count = islandPoints.size
             val island = Path().apply {
-                moveTo(p(0.29f, 0.05f).x, p(0.29f, 0.05f).y)
-                cubicTo(p(0.27f, 0.10f).x, p(0.27f, 0.10f).y, p(0.25f, 0.16f).x, p(0.25f, 0.16f).y, p(0.24f, 0.22f).x, p(0.24f, 0.22f).y)
-                cubicTo(p(0.20f, 0.26f).x, p(0.20f, 0.26f).y, p(0.17f, 0.30f).x, p(0.17f, 0.30f).y, p(0.16f, 0.34f).x, p(0.16f, 0.34f).y)
-                cubicTo(p(0.13f, 0.40f).x, p(0.13f, 0.40f).y, p(0.12f, 0.48f).x, p(0.12f, 0.48f).y, p(0.13f, 0.56f).x, p(0.13f, 0.56f).y)
-                cubicTo(p(0.14f, 0.66f).x, p(0.14f, 0.66f).y, p(0.15f, 0.76f).x, p(0.15f, 0.76f).y, p(0.18f, 0.84f).x, p(0.18f, 0.84f).y)
-                cubicTo(p(0.22f, 0.92f).x, p(0.22f, 0.92f).y, p(0.32f, 0.94f).x, p(0.32f, 0.94f).y, p(0.42f, 0.93f).x, p(0.42f, 0.93f).y)
-                cubicTo(p(0.54f, 0.92f).x, p(0.54f, 0.92f).y, p(0.64f, 0.88f).x, p(0.64f, 0.88f).y, p(0.72f, 0.80f).x, p(0.72f, 0.80f).y)
-                cubicTo(p(0.78f, 0.74f).x, p(0.78f, 0.74f).y, p(0.80f, 0.66f).x, p(0.80f, 0.66f).y, p(0.79f, 0.58f).x, p(0.79f, 0.58f).y)
-                cubicTo(p(0.84f, 0.56f).x, p(0.84f, 0.56f).y, p(0.92f, 0.58f).x, p(0.92f, 0.58f).y, p(0.96f, 0.52f).x, p(0.96f, 0.52f).y)
-                cubicTo(p(0.99f, 0.46f).x, p(0.99f, 0.46f).y, p(0.97f, 0.38f).x, p(0.97f, 0.38f).y, p(0.92f, 0.34f).x, p(0.92f, 0.34f).y)
-                cubicTo(p(0.86f, 0.30f).x, p(0.86f, 0.30f).y, p(0.80f, 0.34f).x, p(0.80f, 0.34f).y, p(0.76f, 0.40f).x, p(0.76f, 0.40f).y)
-                cubicTo(p(0.72f, 0.36f).x, p(0.72f, 0.36f).y, p(0.66f, 0.30f).x, p(0.66f, 0.30f).y, p(0.58f, 0.26f).x, p(0.58f, 0.26f).y)
-                cubicTo(p(0.50f, 0.22f).x, p(0.50f, 0.22f).y, p(0.42f, 0.20f).x, p(0.42f, 0.20f).y, p(0.36f, 0.22f).x, p(0.36f, 0.22f).y)
-                cubicTo(p(0.33f, 0.18f).x, p(0.33f, 0.18f).y, p(0.32f, 0.12f).x, p(0.32f, 0.12f).y, p(0.29f, 0.05f).x, p(0.29f, 0.05f).y)
+                val start = midpoint(count - 1, 0)
+                moveTo(start.x, start.y)
+                for (i in 0 until count) {
+                    val control = pt(i)
+                    val end = midpoint(i, (i + 1) % count)
+                    quadraticTo(control.x, control.y, end.x, end.y)
+                }
                 close()
             }
-            drawPath(island, color = land)
-            drawPath(island, color = coast, style = Stroke(width = BorderWidth.thin.toPx()))
-
-            val pudent = Path().apply {
-                moveTo(p(0.30f, 0.30f).x, p(0.30f, 0.30f).y)
-                cubicTo(p(0.34f, 0.26f).x, p(0.34f, 0.26f).y, p(0.42f, 0.26f).x, p(0.42f, 0.26f).y, p(0.46f, 0.30f).x, p(0.46f, 0.30f).y)
-                cubicTo(p(0.48f, 0.34f).x, p(0.48f, 0.34f).y, p(0.46f, 0.40f).x, p(0.46f, 0.40f).y, p(0.40f, 0.42f).x, p(0.40f, 0.42f).y)
-                cubicTo(p(0.34f, 0.43f).x, p(0.34f, 0.43f).y, p(0.29f, 0.40f).x, p(0.29f, 0.40f).y, p(0.28f, 0.35f).x, p(0.28f, 0.35f).y)
-                cubicTo(p(0.28f, 0.32f).x, p(0.28f, 0.32f).y, p(0.28f, 0.31f).x, p(0.28f, 0.31f).y, p(0.30f, 0.30f).x, p(0.30f, 0.30f).y)
-                close()
-            }
-            drawPath(pudent, color = lagoon)
-            drawPath(pudent, color = coast.copy(alpha = 0.45f), style = Stroke(width = BorderWidth.thin.toPx()))
-
-            val peix = Path().apply {
-                moveTo(p(0.18f, 0.38f).x, p(0.18f, 0.38f).y)
-                cubicTo(p(0.20f, 0.36f).x, p(0.20f, 0.36f).y, p(0.24f, 0.37f).x, p(0.24f, 0.37f).y, p(0.24f, 0.41f).x, p(0.24f, 0.41f).y)
-                cubicTo(p(0.23f, 0.44f).x, p(0.23f, 0.44f).y, p(0.19f, 0.45f).x, p(0.19f, 0.45f).y, p(0.17f, 0.42f).x, p(0.17f, 0.42f).y)
-                cubicTo(p(0.16f, 0.40f).x, p(0.16f, 0.40f).y, p(0.16f, 0.39f).x, p(0.16f, 0.39f).y, p(0.18f, 0.38f).x, p(0.18f, 0.38f).y)
-                close()
-            }
-            drawPath(peix, color = lagoon)
-            drawPath(peix, color = coast.copy(alpha = 0.45f), style = Stroke(width = BorderWidth.thin.toPx()))
+            drawPath(island, color = surfaceColor)
+            drawPath(
+                path = island,
+                color = outlineColor.copy(alpha = 0.65f),
+                style = Stroke(
+                    width = 1.25.dp.toPx(),
+                    join = StrokeJoin.Round,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                ),
+            )
         }
 
-        MapLabel(stringResource(R.string.map_ses_illetes), 0.30f, 0.12f, labelColor, mapWidth, mapHeight)
-        MapLabel(stringResource(R.string.map_estany_pudent), 0.37f, 0.34f, labelColor, mapWidth, mapHeight)
-        MapLabel(stringResource(R.string.map_la_mola), 0.88f, 0.46f, labelColor, mapWidth, mapHeight)
+        StorePinLayer(
+            selected = selected,
+            onStore = onStore,
+        )
+    }
+}
 
-        storePins.forEach { pin ->
-            StorePinMarker(
-                pin = pin,
-                selected = selected == pin.point,
-                mapWidthPx = mapWidth,
-                mapHeightPx = mapHeight,
-                onClick = { onStore(pin.point) },
+@Composable
+private fun StorePinLayer(
+    selected: PickupPoint,
+    onStore: (PickupPoint) -> Unit,
+) {
+    val density = LocalDensity.current
+    val touchPx = with(density) { PinTouchSize.toPx() }
+    val pinPx = with(density) { PinDiameter.toPx() }
+    val gapPx = with(density) { LabelGap.toPx() }
+    val marginPx = with(density) { MapEdgeMargin.toPx() }
+
+    Layout(
+        modifier = Modifier.fillMaxSize(),
+        content = {
+            storePins.forEach { pin ->
+                PinTouchArea(
+                    pin = pin,
+                    selected = selected == pin.point,
+                    onClick = { onStore(pin.point) },
+                )
+                PinLabel(
+                    pin = pin,
+                    selected = selected == pin.point,
+                    onClick = { onStore(pin.point) },
+                )
+            }
+        },
+    ) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val pinPlaceables = storePins.mapIndexed { index, _ ->
+            measurables[index * 2].measure(
+                androidx.compose.ui.unit.Constraints.fixed(
+                    width = touchPx.roundToInt(),
+                    height = touchPx.roundToInt(),
+                ),
             )
+        }
+        val labelConstraints = constraints.copy(
+            minWidth = 0,
+            minHeight = 0,
+            maxWidth = (width - marginPx * 2f).roundToInt().coerceAtLeast(0),
+        )
+        val labelPlaceables = storePins.mapIndexed { index, _ ->
+            measurables[index * 2 + 1].measure(labelConstraints)
+        }
+
+        layout(width, height) {
+            storePins.forEachIndexed { index, pin ->
+                val pinPlaceable = pinPlaceables[index]
+                val labelPlaceable = labelPlaceables[index]
+                val cx = (pin.x * width).roundToInt()
+                val cy = (pin.y * height).roundToInt()
+                pinPlaceable.place(
+                    x = cx - pinPlaceable.width / 2,
+                    y = cy - pinPlaceable.height / 2,
+                )
+                val margin = marginPx.roundToInt()
+                val maxLeft = (width - margin - labelPlaceable.width).coerceAtLeast(margin)
+                val left = (cx - labelPlaceable.width / 2).coerceIn(margin, maxLeft)
+                val top = if (pin.labelAbove) {
+                    cy - (pinPx / 2f).roundToInt() - gapPx.roundToInt() - labelPlaceable.height
+                } else {
+                    cy + (pinPx / 2f).roundToInt() + gapPx.roundToInt()
+                }
+                labelPlaceable.place(left, top.coerceAtLeast(0))
+            }
         }
     }
 }
 
 @Composable
-private fun MapLabel(
-    text: String,
-    x: Float,
-    y: Float,
-    color: androidx.compose.ui.graphics.Color,
-    mapWidthPx: Float,
-    mapHeightPx: Float,
-) {
-    Text(
-        text = text,
-        style = AppTheme.typography.caption,
-        color = color,
-        modifier = Modifier
-            .width(AppTheme.iconSize.xl)
-            .offset {
-                IntOffset(
-                    (x * mapWidthPx - mapWidthPx * 0.12f).roundToInt(),
-                    (y * mapHeightPx).roundToInt(),
-                )
-            },
-        textAlign = TextAlign.Center,
-    )
-}
-
-@Composable
-private fun StorePinMarker(
+private fun PinTouchArea(
     pin: StorePin,
     selected: Boolean,
-    mapWidthPx: Float,
-    mapHeightPx: Float,
     onClick: () -> Unit,
 ) {
-    val touch = AppTheme.iconSize.large
-    val density = LocalDensity.current
-    val touchPx = with(density) { touch.toPx() }
-    val pulse = rememberInfiniteTransition(label = "pin-pulse")
-    val ring by pulse.animateFloat(
-        initialValue = 0.85f,
-        targetValue = 1.15f,
-        animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
-        label = "pin-ring",
-    )
-    Column(
+    val name = stringResource(pin.point.labelRes())
+    Box(
         modifier = Modifier
-            .offset {
-                IntOffset(
-                    (pin.x * mapWidthPx - touchPx / 2f).roundToInt(),
-                    (pin.y * mapHeightPx - touchPx / 2f).roundToInt(),
-                )
-            }
-            .size(touch)
-            .clickable(role = Role.Button, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+            .size(PinTouchSize)
+            .selectableStore(selected = selected, onClick = onClick, name = name),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(touch)) {
+        Box(
+            modifier = Modifier
+                .size(PinDiameter)
+                .clip(CircleShape)
+                .background(
+                    if (selected) AppTheme.color.primary else AppTheme.color.surface,
+                )
+                .then(
+                    if (selected) {
+                        Modifier.border(1.5.dp, AppTheme.color.onPrimary, CircleShape)
+                    } else {
+                        Modifier.border(1.5.dp, AppTheme.color.onSurfaceVariant, CircleShape)
+                    },
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
             if (selected) {
                 Box(
                     modifier = Modifier
-                        .size(touch * ring)
-                        .border(BorderWidth.thin, AppTheme.color.primary, CircleShape),
+                        .size(4.dp)
+                        .clip(CircleShape)
+                        .background(AppTheme.color.onPrimary),
                 )
             }
-            Box(
-                modifier = Modifier
-                    .size(if (selected) AppTheme.iconSize.medium else AppTheme.spacing.itemSpacing)
-                    .clip(CircleShape)
-                    .background(if (selected) AppTheme.color.primary else AppTheme.color.surface)
-                    .border(
-                        BorderWidth.thin,
-                        if (selected) AppTheme.color.primary else AppTheme.color.onSurface,
-                        CircleShape,
-                    ),
-            )
         }
     }
-    val labelOffsetY = if (pin.labelAbove) {
-        pin.y * mapHeightPx - touchPx
+}
+
+@Composable
+private fun Modifier.selectableStore(
+    selected: Boolean,
+    onClick: () -> Unit,
+    name: String,
+): Modifier = this
+    .semantics(mergeDescendants = true) {
+        this.selected = selected
+        contentDescription = name
+    }
+    .clickable(
+        role = Role.RadioButton,
+        onClick = onClick,
+    )
+
+@Composable
+private fun PinLabel(
+    pin: StorePin,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val text = if (pin.point == PickupPoint.LA_SAVINA) {
+        stringResource(R.string.map_label_la_savina)
     } else {
-        pin.y * mapHeightPx + touchPx / 2f
+        stringResource(pin.point.labelRes())
     }
     Text(
-        text = stringResource(pin.point.labelRes()),
-        style = AppTheme.typography.caption,
-        color = if (selected) AppTheme.color.primary else AppTheme.color.onSurface,
+        text = text,
+        style = AppTheme.typography.caption.copy(fontSize = 11.sp),
+        color = if (selected) AppTheme.color.onPrimary else AppTheme.color.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Clip,
         textAlign = TextAlign.Center,
+        softWrap = false,
         modifier = Modifier
-            .width(AppTheme.iconSize.xl + AppTheme.iconSize.large)
-            .offset {
-                IntOffset(
-                    (pin.x * mapWidthPx - touchPx * 1.5f).roundToInt(),
-                    labelOffsetY.roundToInt(),
-                )
-            },
+            .clip(RoundedCornerShape(percent = 50))
+            .background(
+                if (selected) AppTheme.color.primary else AppTheme.color.surface,
+                RoundedCornerShape(percent = 50),
+            )
+            .then(
+                if (selected) {
+                    Modifier
+                } else {
+                    Modifier.border(1.dp, AppTheme.color.outline, RoundedCornerShape(percent = 50))
+                },
+            )
+            .clickable(onClick = onClick)
+            .clearAndSetSemantics { }
+            .padding(horizontal = 7.dp, vertical = 3.dp),
     )
 }
 
@@ -297,30 +380,40 @@ private fun HotelDeliveryButton(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val border = if (selected) AppTheme.color.primary else AppTheme.color.outline
     val background = if (selected) AppTheme.color.primary else AppTheme.color.surface
+    val border = if (selected) AppTheme.color.primary else AppTheme.color.outline
     val titleColor = if (selected) AppTheme.color.onPrimary else AppTheme.color.onSurface
     val subtitleColor = if (selected) AppTheme.color.onPrimary else AppTheme.color.onSurfaceVariant
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = AppTheme.iconSize.xl)
+            .heightIn(min = 52.dp)
             .clip(AppTheme.shape.button)
             .background(background)
-            .border(BorderStroke(BorderWidth.thin, border), AppTheme.shape.button)
+            .border(BorderStroke(1.dp, border), AppTheme.shape.button)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(AppTheme.spacing.innerPadding),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             stringResource(R.string.pickup_hotel_delivery),
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.body.copy(
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
+            ),
             color = titleColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             stringResource(R.string.pickup_hotel_subtitle),
-            style = AppTheme.typography.body,
+            style = AppTheme.typography.caption.copy(
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+            ),
             color = subtitleColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
