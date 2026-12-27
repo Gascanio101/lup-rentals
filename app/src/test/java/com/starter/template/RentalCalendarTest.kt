@@ -116,6 +116,54 @@ class RentalCalendarTest {
     }
 
     @Test
+    fun `clampBrowseStart rejects past months and months beyond plus eleven`() {
+        val current = YearMonth.from(today)
+        assertEquals(current, RentalCalendar.clampBrowseStart(current.minusMonths(1), today))
+        assertEquals(current, RentalCalendar.clampBrowseStart(YearMonth.of(2026, 5), today))
+        assertEquals(current, RentalCalendar.clampBrowseStart(current, today))
+
+        val last = current.plusMonths((RentalCalendar.BROWSE_MONTHS_AHEAD - 1).toLong())
+        assertEquals(last, RentalCalendar.clampBrowseStart(last, today))
+        assertEquals(last, RentalCalendar.clampBrowseStart(last.plusMonths(1), today))
+        assertEquals(YearMonth.of(2027, 5), last)
+    }
+
+    @Test
+    fun `clampBrowseStart accepts December to January rollover`() {
+        val december = LocalDate.of(2026, 12, 27)
+        assertEquals(
+            YearMonth.of(2027, 1),
+            RentalCalendar.clampBrowseStart(YearMonth.of(2027, 1), december),
+        )
+        assertEquals(
+            YearMonth.of(2026, 12),
+            RentalCalendar.clampBrowseStart(YearMonth.of(2026, 11), december),
+        )
+        assertEquals(
+            YearMonth.of(2027, 11),
+            RentalCalendar.clampBrowseStart(YearMonth.of(2027, 12), december),
+        )
+    }
+
+    @Test
+    fun `canBrowsePrevious is false on the current month`() {
+        val current = YearMonth.from(today)
+        assertFalse(RentalCalendar.canBrowsePrevious(current, today))
+        assertFalse(RentalCalendar.canBrowsePrevious(current.minusMonths(1), today))
+        assertTrue(RentalCalendar.canBrowsePrevious(current.plusMonths(1), today))
+    }
+
+    @Test
+    fun `canBrowseNext is false on the last month`() {
+        val current = YearMonth.from(today)
+        val last = current.plusMonths((RentalCalendar.BROWSE_MONTHS_AHEAD - 1).toLong())
+        assertTrue(RentalCalendar.canBrowseNext(current, today))
+        assertTrue(RentalCalendar.canBrowseNext(last.minusMonths(1), today))
+        assertFalse(RentalCalendar.canBrowseNext(last, today))
+        assertFalse(RentalCalendar.canBrowseNext(last.plusMonths(1), today))
+    }
+
+    @Test
     fun `season is low high or mixed from the selected dates`() {
         assertEquals(Season.LOW, RentalPricing.seasonFor(LocalDate.of(2026, 6, 10), LocalDate.of(2026, 6, 14)))
         assertEquals(Season.HIGH, RentalPricing.seasonFor(LocalDate.of(2026, 7, 10), LocalDate.of(2026, 7, 14)))

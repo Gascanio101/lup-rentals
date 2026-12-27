@@ -37,7 +37,6 @@
     <string name="booking_step_of">Pas %1$d de %2$d</string>
     <string name="booking_dates_prompt">On i quan el recolliràs?</string>
     <string name="booking_dates_clue">Tria les dates i un punt de recollida a Formentera. La temporada alta és de l\'1 de juliol al 31 d\'agost.</string>
-    <string name="booking_dates_label">Dates de lloguer</string>
     <string name="booking_pickup_label">Punt de recollida</string>
     <string name="booking_choose_vehicle">Tria un vehicle</string>
     <string name="booking_vehicle_prompt">Tria el vehicle per a aquest viatge</string>
@@ -184,24 +183,15 @@
     <string name="calendar_tap_dropoff">Ara toca la data de devolució</string>
     <string name="calendar_pickup_selected">Recollida %1$s</string>
     <string name="calendar_change_dates">Canvia les dates</string>
-    <string name="calendar_show_more_months">Mostra més mesos</string>
-    <string name="calendar_show_selected_months">Mostra els mesos seleccionats</string>
     <string name="calendar_prev_month">Mes anterior</string>
     <string name="calendar_next_month">Mes següent</string>
-    <plurals name="calendar_months_between">
-        <item quantity="one">+%1$d mes pel mig</item>
-        <item quantity="many">+%1$d mesos pel mig</item>
-        <item quantity="other">+%1$d mesos pel mig</item>
-    </plurals>
+    <string name="calendar_select_month">Tria el mes</string>
 
-    <string name="pickup_map_hint">Toca un punt de recollida al mapa de l\'illa</string>
     <string name="pickup_selected_summary">%1$s · %2$s</string>
     <string name="pickup_la_savina_clue">Port del ferri · 09:00–20:00</string>
     <string name="pickup_es_pujols_clue">Costa nord · 09:00–20:00</string>
     <string name="pickup_migjorn_clue">Costa sud · 09:00–20:00</string>
     <string name="pickup_es_calo_clue">Costa est · 09:00–19:00</string>
     <string name="pickup_hotel_subtitle">Portem el vehicle al teu hotel o vil·la</string>
-    <string name="map_ses_illetes">Ses Illetes</string>
-    <string name="map_estany_pudent">Estany Pudent</string>
-    <string name="map_la_mola">La Mola</string>
+    <string name="map_label_la_savina">La Savina</string>
 </resources>
